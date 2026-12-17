@@ -1142,6 +1142,7 @@ const SITE_CSS = [
   "ui-responsive",
   "image-stacked",
   "override",
+  "local-fixes",
 ];
 
 const CHEVRON =
