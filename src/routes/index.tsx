@@ -3,7 +3,6 @@ import { useState } from "react";
 
 import { A, Chevron, EventCards } from "@/components/site/common";
 import { BannerCarousel } from "@/components/site/BannerCarousel";
-import { SiteLayout } from "@/components/site/SiteLayout";
 import { HOME_LATEST, HOME_UPCOMING, HOME_VENUES, TOP_PICKS } from "@/lib/site-data";
 import { imageFallback } from "@/components/site/common";
 
@@ -28,7 +27,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [tab, setTab] = useState<"upcoming" | "latest">("upcoming");
   return (
-    <SiteLayout>
+    <>
         {/* start: banner */}
         <BannerCarousel />
         {/* end: banner */}
@@ -201,6 +200,6 @@ function Index() {
             </div>
           </section>
         </div>
-    </SiteLayout>
+    </>
   );
 }
