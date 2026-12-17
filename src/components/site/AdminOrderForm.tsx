@@ -20,14 +20,25 @@ import { EVENTS, VENUES } from "@/lib/site-data";
 
 const CATEGORY_HINTS = ["VIP", "CAT 1", "CAT 2", "CAT 3", "CAT 4", "Standard", "General Admission"];
 
-const emptyTicket = (): TicketInput => ({
+/** A ticket as typed in the form: amounts stay text until the order is saved. */
+type FormTicket = Omit<TicketInput, "price" | "booking_fee"> & { price: string; booking_fee: string };
+
+const emptyTicket = (): FormTicket => ({
   section: "",
   row_label: "",
   seat_label: "",
   category: "",
-  price: 0,
-  booking_fee: 0,
+  price: "",
+  booking_fee: "",
 });
+
+/** Reads a typed amount such as "328", "328.50" or "1,200". Empty counts as 0; anything else invalid is null. */
+export function parseAmount(text: string): number | null {
+  const cleaned = text.replace(/[,\s]/g, "");
+  if (!cleaned) return 0;
+  if (!/^\d+(\.\d+)?$/.test(cleaned)) return null;
+  return Math.round(Number(cleaned) * 100) / 100;
+}
 
 type Props = { order?: Order };
 
@@ -42,15 +53,15 @@ export function AdminOrderForm({ order }: Props) {
   const [venue, setVenue] = useState(order?.venue_name ?? "");
   const [currency, setCurrency] = useState(order?.currency ?? "SGD");
   const [status, setStatus] = useState(order?.status ?? "confirmed");
-  const [tickets, setTickets] = useState<TicketInput[]>(
+  const [tickets, setTickets] = useState<FormTicket[]>(
     order?.order_tickets.length
       ? order.order_tickets.map((t) => ({
           section: t.section,
           row_label: t.row_label,
           seat_label: t.seat_label,
           category: t.category,
-          price: t.price,
-          booking_fee: t.booking_fee,
+          price: String(t.price),
+          booking_fee: String(t.booking_fee),
         }))
       : [emptyTicket()],
   );
@@ -63,7 +74,7 @@ export function AdminOrderForm({ order }: Props) {
       .catch((e: unknown) => setError(e instanceof Error ? e.message : "Could not load customers."));
   }, []);
 
-  const update = (index: number, patch: Partial<TicketInput>) =>
+  const update = (index: number, patch: Partial<FormTicket>) =>
     setTickets((list) => list.map((t, i) => (i === index ? { ...t, ...patch } : t)));
 
   const submit = async (event: React.FormEvent) => {
@@ -72,6 +83,14 @@ export function AdminOrderForm({ order }: Props) {
     if (!userId) return setError("Choose the customer this test order is for.");
     if (!eventTitle.trim()) return setError("Enter the event name.");
     if (!orderNumber.trim()) return setError("Enter an order number.");
+    const parsed: TicketInput[] = [];
+    for (const [i, t] of tickets.entries()) {
+      const price = parseAmount(t.price);
+      const fee = parseAmount(t.booking_fee);
+      if (price === null) return setError(`Ticket ${i + 1}: enter the price as a number, for example 328 or 328.50.`);
+      if (fee === null) return setError(`Ticket ${i + 1}: enter the booking fee as a number, for example 10 or 10.50.`);
+      parsed.push({ ...t, price, booking_fee: fee });
+    }
     setBusy(true);
     try {
       const input: OrderInput = {
@@ -83,12 +102,17 @@ export function AdminOrderForm({ order }: Props) {
         venue_name: venue,
         currency,
         status,
-        tickets,
+        tickets: parsed,
       };
       await saveTestOrder(input);
       router.history.push("/admin/orders");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not save the order.");
+      const message = e instanceof Error ? e.message : "";
+      setError(
+        /duplicate key|orders_order_number_key/i.test(message)
+          ? "That order number is already used. Change the order number and try again."
+          : message || "Could not save the order.",
+      );
       setBusy(false);
     }
   };
@@ -106,7 +130,7 @@ export function AdminOrderForm({ order }: Props) {
   };
 
   return (
-    <form onSubmit={(e) => void submit(e)} className="admin-wrap">
+    <form onSubmit={(e) => void submit(e)} className="admin-wrap" noValidate>
       <TestOrderNotice />
       <p>
         Orders saved here are always marked <b>.</b>, and the customer sees that label on the order and on every ticket.
@@ -219,22 +243,20 @@ export function AdminOrderForm({ order }: Props) {
                 <label htmlFor={`t-price-${i}`}>Price</label>
                 <input
                   id={`t-price-${i}`}
-                  type="number"
-                  min="0"
-                  step="0.01"
+                  inputMode="decimal"
+                  placeholder="0.00"
                   value={t.price}
-                  onChange={(e) => update(i, { price: Math.max(0, Number(e.target.value) || 0) })}
+                  onChange={(e) => update(i, { price: e.target.value })}
                 />
               </div>
               <div>
                 <label htmlFor={`t-fee-${i}`}>Booking fee</label>
                 <input
                   id={`t-fee-${i}`}
-                  type="number"
-                  min="0"
-                  step="0.01"
+                  inputMode="decimal"
+                  placeholder="0.00"
                   value={t.booking_fee}
-                  onChange={(e) => update(i, { booking_fee: Math.max(0, Number(e.target.value) || 0) })}
+                  onChange={(e) => update(i, { booking_fee: e.target.value })}
                 />
               </div>
             </div>
@@ -262,7 +284,7 @@ export function AdminOrderForm({ order }: Props) {
       ) : null}
       <div className="admin-actions">
         <button type="submit" className="btn btn-primary" disabled={busy}>
-          {order ? "Save changes" : "Create test order"}
+          {busy ? "Saving\u2026" : order ? "Save changes" : "Create test order"}
         </button>
         <A className="btn btn-default" href="/admin/orders">
           Cancel
