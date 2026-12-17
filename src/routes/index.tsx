@@ -11,7 +11,7 @@ function Index() {
   return (
     <>
       <style>{capturedCSS}</style>
-      <div className="lov-shadow-0" {...({ ip: "44.248.86.34", rid: "45787223-0a40-4e82-b18d-0d1eff5d8fc6", "dbp-with-signin": "", reload: "true" } as any)}>
+      <div className="lov-shadow-0" {...({ ip: "54.185.107.147", rid: "902657af-9459-4c3d-a240-45b615dd4cd5", "dbp-with-signin": "", reload: "true" } as any)}>
         <div className="bg" data-ce-shadow-root="lov-shadow-0" />
         <div className="lg" data-ce-shadow-root="lov-shadow-0" />
         <div className={"\x63ontainer"} data-ce-shadow-root="lov-shadow-0">
@@ -32,10 +32,10 @@ function Index() {
             <div className="be" data-ce-shadow-root="lov-shadow-0" />
             <div className="box2" data-ce-shadow-root="lov-shadow-0">
               <div className="c5" id="t5" data-ce-shadow-root="lov-shadow-0">
-                              44.248.86.34
+                              54.185.107.147
                           </div>
               <div className="c6" id="t6" data-ce-shadow-root="lov-shadow-0">
-                              45787223-0a40-4e82-b18d-0d1eff5d8fc6
+                              902657af-9459-4c3d-a240-45b615dd4cd5
                           </div>
             </div>
           </div>
