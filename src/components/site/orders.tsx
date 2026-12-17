@@ -65,11 +65,6 @@ export function TicketCard({ order, ticket }: { order: Order; ticket: OrderTicke
       <p className="order-line">
         <b>Subtotal:</b> {formatAmount(ticketSubtotal(ticket))}
       </p>
-      {ticket.eticket_available ? (
-        <p className="order-eticket">
-          <i className="fa fa-mobile" aria-hidden="true"></i> E-ticket available
-        </p>
-      ) : null}
     </article>
   );
 }

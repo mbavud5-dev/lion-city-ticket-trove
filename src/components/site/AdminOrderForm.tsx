@@ -279,15 +279,6 @@ export function AdminOrderForm({ order }: Props) {
                 />
               </div>
             </div>
-            <label className="admin-check" htmlFor={`t-eticket-${i}`}>
-              <input
-                id={`t-eticket-${i}`}
-                type="checkbox"
-                checked={t.eticket_available}
-                onChange={(e) => update(i, { eticket_available: e.target.checked })}
-              />{" "}
-              E-ticket available
-            </label>
             {tickets.length > 1 ? (
               <button
                 type="button"
