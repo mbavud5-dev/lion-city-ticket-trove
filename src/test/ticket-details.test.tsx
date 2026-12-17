@@ -41,9 +41,9 @@ describe("Ticket details", () => {
     expect(screen.getByText("VIP / Weverse Presale - VIP $388")).toBeInTheDocument();
   });
 
-  it("shows E-ticket available only when it is switched on", () => {
+  it("never shows E-ticket availability, including on older tickets with the flag enabled", () => {
     const { rerender } = render(<TicketCard order={base} ticket={ticket} />);
-    expect(screen.getByText(/E-ticket available/)).toBeInTheDocument();
+    expect(screen.queryByText(/E-ticket available/)).toBeNull();
     rerender(<TicketCard order={base} ticket={{ ...ticket, eticket_available: false }} />);
     expect(screen.queryByText(/E-ticket available/)).toBeNull();
   });
