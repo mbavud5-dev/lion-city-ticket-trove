@@ -88,7 +88,7 @@ export function DateRangeFilter({
   const endIso = fromSiteDate(search.endDate) ?? "";
   const [from, setFrom] = useState(startIso);
   const [to, setTo] = useState(endIso);
-  const boxRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
     setFrom(startIso);
