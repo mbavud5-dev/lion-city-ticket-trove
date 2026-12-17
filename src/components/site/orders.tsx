@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { type Order, type OrderTicket, formatAmount, formatEventDate, orderTotal, ticketSubtotal } from "@/lib/orders";
+import { type Order, type OrderTicket, formatAmount, formatEventDate, formatOrderAmount, orderTotal, ticketSubtotal } from "@/lib/orders";
 
 function statusLabel(status: string) {
   return status.replace(/_/g, " ");
@@ -81,13 +81,7 @@ export function OrderSummary({ order }: { order: Order }) {
       <div className="val">{order.order_tickets.length} ticket(s)</div>
       <div className="head">Total</div>
       <div className="val total">
-        {new Intl.NumberFormat("en-SG", {
-          style: "currency",
-          currency: order.currency,
-          currencyDisplay: "narrowSymbol",
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        }).format(orderTotal(order))}
+        {formatOrderAmount(orderTotal(order), order.currency)}
       </div>
     </div>
   );
