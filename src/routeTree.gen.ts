@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as PurchaseRouteImport } from './routes/purchase'
+import { Route as TermsOfUseRouteImport } from './routes/terms-of-use'
+import { Route as ActivityIndexRouteImport } from './routes/activity.index'
+import { Route as ActivityKeywordRouteImport } from './routes/activity.$keyword'
+import { Route as ActivityLatestRouteImport } from './routes/activity.latest'
+import { Route as CategoriesIndexRouteImport } from './routes/categories.index'
+import { Route as CategoriesSlugRouteImport } from './routes/categories.$slug'
+import { Route as VenuesIndexRouteImport } from './routes/venues.index'
+import { Route as VenuesSlugRouteImport } from './routes/venues.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PurchaseRoute = PurchaseRouteImport.update({
+  id: '/purchase',
+  path: '/purchase',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsOfUseRoute = TermsOfUseRouteImport.update({
+  id: '/terms-of-use',
+  path: '/terms-of-use',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActivityIndexRoute = ActivityIndexRouteImport.update({
+  id: '/activity/',
+  path: '/activity/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActivityKeywordRoute = ActivityKeywordRouteImport.update({
+  id: '/activity/$keyword',
+  path: '/activity/$keyword',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActivityLatestRoute = ActivityLatestRouteImport.update({
+  id: '/activity/latest',
+  path: '/activity/latest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriesIndexRoute = CategoriesIndexRouteImport.update({
+  id: '/categories/',
+  path: '/categories/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriesSlugRoute = CategoriesSlugRouteImport.update({
+  id: '/categories/$slug',
+  path: '/categories/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VenuesIndexRoute = VenuesIndexRouteImport.update({
+  id: '/venues/',
+  path: '/venues/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VenuesSlugRoute = VenuesSlugRouteImport.update({
+  id: '/venues/$slug',
+  path: '/venues/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/news': typeof NewsRoute
+  '/purchase': typeof PurchaseRoute
+  '/terms-of-use': typeof TermsOfUseRoute
+  '/activity/$keyword': typeof ActivityKeywordRoute
+  '/activity/latest': typeof ActivityLatestRoute
+  '/categories/$slug': typeof CategoriesSlugRoute
+  '/venues/$slug': typeof VenuesSlugRoute
+  '/activity/': typeof ActivityIndexRoute
+  '/categories/': typeof CategoriesIndexRoute
+  '/venues/': typeof VenuesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/news': typeof NewsRoute
+  '/purchase': typeof PurchaseRoute
+  '/terms-of-use': typeof TermsOfUseRoute
+  '/activity/$keyword': typeof ActivityKeywordRoute
+  '/activity/latest': typeof ActivityLatestRoute
+  '/categories/$slug': typeof CategoriesSlugRoute
+  '/venues/$slug': typeof VenuesSlugRoute
+  '/activity': typeof ActivityIndexRoute
+  '/categories': typeof CategoriesIndexRoute
+  '/venues': typeof VenuesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/news': typeof NewsRoute
+  '/purchase': typeof PurchaseRoute
+  '/terms-of-use': typeof TermsOfUseRoute
+  '/activity/$keyword': typeof ActivityKeywordRoute
+  '/activity/latest': typeof ActivityLatestRoute
+  '/categories/$slug': typeof CategoriesSlugRoute
+  '/venues/$slug': typeof VenuesSlugRoute
+  '/activity/': typeof ActivityIndexRoute
+  '/categories/': typeof CategoriesIndexRoute
+  '/venues/': typeof VenuesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/news'
+    | '/purchase'
+    | '/terms-of-use'
+    | '/activity/$keyword'
+    | '/activity/latest'
+    | '/categories/$slug'
+    | '/venues/$slug'
+    | '/activity/'
+    | '/categories/'
+    | '/venues/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/news'
+    | '/purchase'
+    | '/terms-of-use'
+    | '/activity/$keyword'
+    | '/activity/latest'
+    | '/categories/$slug'
+    | '/venues/$slug'
+    | '/activity'
+    | '/categories'
+    | '/venues'
+  id:
+    | '__root__'
+    | '/'
+    | '/news'
+    | '/purchase'
+    | '/terms-of-use'
+    | '/activity/$keyword'
+    | '/activity/latest'
+    | '/categories/$slug'
+    | '/venues/$slug'
+    | '/activity/'
+    | '/categories/'
+    | '/venues/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  NewsRoute: typeof NewsRoute
+  PurchaseRoute: typeof PurchaseRoute
+  TermsOfUseRoute: typeof TermsOfUseRoute
+  ActivityKeywordRoute: typeof ActivityKeywordRoute
+  ActivityLatestRoute: typeof ActivityLatestRoute
+  CategoriesSlugRoute: typeof CategoriesSlugRoute
+  VenuesSlugRoute: typeof VenuesSlugRoute
+  ActivityIndexRoute: typeof ActivityIndexRoute
+  CategoriesIndexRoute: typeof CategoriesIndexRoute
+  VenuesIndexRoute: typeof VenuesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/purchase': {
+      id: '/purchase'
+      path: '/purchase'
+      fullPath: '/purchase'
+      preLoaderRoute: typeof PurchaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-of-use': {
+      id: '/terms-of-use'
+      path: '/terms-of-use'
+      fullPath: '/terms-of-use'
+      preLoaderRoute: typeof TermsOfUseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/activity/': {
+      id: '/activity/'
+      path: '/activity'
+      fullPath: '/activity/'
+      preLoaderRoute: typeof ActivityIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/activity/$keyword': {
+      id: '/activity/$keyword'
+      path: '/activity/$keyword'
+      fullPath: '/activity/$keyword'
+      preLoaderRoute: typeof ActivityKeywordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/activity/latest': {
+      id: '/activity/latest'
+      path: '/activity/latest'
+      fullPath: '/activity/latest'
+      preLoaderRoute: typeof ActivityLatestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categories/': {
+      id: '/categories/'
+      path: '/categories'
+      fullPath: '/categories/'
+      preLoaderRoute: typeof CategoriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categories/$slug': {
+      id: '/categories/$slug'
+      path: '/categories/$slug'
+      fullPath: '/categories/$slug'
+      preLoaderRoute: typeof CategoriesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/venues/': {
+      id: '/venues/'
+      path: '/venues'
+      fullPath: '/venues/'
+      preLoaderRoute: typeof VenuesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/venues/$slug': {
+      id: '/venues/$slug'
+      path: '/venues/$slug'
+      fullPath: '/venues/$slug'
+      preLoaderRoute: typeof VenuesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  NewsRoute: NewsRoute,
+  PurchaseRoute: PurchaseRoute,
+  TermsOfUseRoute: TermsOfUseRoute,
+  ActivityKeywordRoute: ActivityKeywordRoute,
+  ActivityLatestRoute: ActivityLatestRoute,
+  CategoriesSlugRoute: CategoriesSlugRoute,
+  VenuesSlugRoute: VenuesSlugRoute,
+  ActivityIndexRoute: ActivityIndexRoute,
+  CategoriesIndexRoute: CategoriesIndexRoute,
+  VenuesIndexRoute: VenuesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

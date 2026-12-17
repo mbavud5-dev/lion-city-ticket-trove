@@ -72,3 +72,55 @@ export function findEvent(slug: string): SiteEvent | undefined {
 }
 
 export const TODAY = "2026-12-17";
+
+const MONTH_INDEX: Record<string, string> = Object.fromEntries(MONTHS.map((m, i) => [m, String(i + 1).padStart(2, "0")]));
+
+/** "17 Dec 2026 (Thu.) 07:00 pm" -> "2026-12-17 19:00", sortable as text. */
+export function sessionSortKey(when: string): string {
+  const day = when.match(/(\d{2}) (\w{3}) (\d{4})/);
+  if (!day) return "9999";
+  const time = when.match(/(\d{2}):(\d{2}) (am|pm)/i);
+  let hour = time ? Number(time[1]) % 12 : 0;
+  if (time && time[3]?.toLowerCase() === "pm") hour += 12;
+  return `${day[3]}-${MONTH_INDEX[day[2] ?? ""] ?? "00"}-${day[1]} ${String(hour).padStart(2, "0")}:${time?.[2] ?? "00"}`;
+}
+
+/** The site's category for an event. Events the site's first page did not place are treated as concerts. */
+export function categoriesOf(event: SiteEvent): string[] {
+  if (event.categories.length) return event.categories;
+  return [event.slug === "27sg_rebels" ? "arts-theatre-comedy" : "concerts"];
+}
+
+export type SessionRow = {
+  key: string;
+  href: string;
+  img: SiteEvent["img"];
+  date: string;
+  title: string;
+  venue: string;
+  note: string | null;
+  sortKey: string;
+};
+
+export function sessionRows(events: SiteEvent[]): SessionRow[] {
+  const rows: SessionRow[] = [];
+  for (const event of events) {
+    const venue = event.venues.join(", ");
+    const sessions = event.sessions.length
+      ? event.sessions
+      : [{ when: event.label ?? "", name: event.title, status: null }];
+    sessions.forEach((session, i) => {
+      rows.push({
+        key: `${event.slug}-${i}`,
+        href: `/activity/detail/${event.slug}`,
+        img: event.img,
+        date: session.when,
+        title: session.name,
+        venue,
+        note: session.status,
+        sortKey: sessionSortKey(session.when),
+      });
+    });
+  }
+  return rows.sort((a, b) => (a.sortKey < b.sortKey ? -1 : a.sortKey > b.sortKey ? 1 : 0));
+}
