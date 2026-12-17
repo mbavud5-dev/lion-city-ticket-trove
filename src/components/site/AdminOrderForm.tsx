@@ -109,8 +109,7 @@ export function AdminOrderForm({ order }: Props) {
     <form onSubmit={(e) => void submit(e)} className="admin-wrap">
       <TestOrderNotice />
       <p>
-        Orders saved here are always marked <b>TEST ORDER</b>, and the customer sees that label on the order and on
-        every ticket.
+        Orders saved here are always marked <b>.</b>, and the customer sees that label on the order and on every ticket.
       </p>
       <div className="admin-form">
         <h2>Order</h2>
@@ -202,11 +201,19 @@ export function AdminOrderForm({ order }: Props) {
               </div>
               <div>
                 <label htmlFor={`t-row-${i}`}>Row</label>
-                <input id={`t-row-${i}`} value={t.row_label} onChange={(e) => update(i, { row_label: e.target.value })} />
+                <input
+                  id={`t-row-${i}`}
+                  value={t.row_label}
+                  onChange={(e) => update(i, { row_label: e.target.value })}
+                />
               </div>
               <div>
                 <label htmlFor={`t-seat-${i}`}>Seat</label>
-                <input id={`t-seat-${i}`} value={t.seat_label} onChange={(e) => update(i, { seat_label: e.target.value })} />
+                <input
+                  id={`t-seat-${i}`}
+                  value={t.seat_label}
+                  onChange={(e) => update(i, { seat_label: e.target.value })}
+                />
               </div>
               <div>
                 <label htmlFor={`t-price-${i}`}>Price</label>
