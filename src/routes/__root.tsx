@@ -82,6 +82,7 @@ const SITE_CSS = [
   "image-stacked",
   "override",
   "local-fixes",
+  "orders",
 ];
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
