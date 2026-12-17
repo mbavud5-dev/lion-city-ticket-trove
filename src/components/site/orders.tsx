@@ -17,6 +17,16 @@ export function OrderStatus({ status }: { status: string }) {
   return <span className={"order-status" + (cancelled ? " is-cancelled" : "")}>{statusLabel(status)}</span>;
 }
 
+/** Shown on every order and ticket an administrator made for testing. */
+export function TestOrderNotice({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className={"test-order-notice" + (compact ? " is-compact" : "")} role="note">
+      <strong>TEST ORDER</strong>
+      {compact ? " \u2013 not a real order" : " \u2013 This is not a real order. These tickets are not valid for entry."}
+    </div>
+  );
+}
+
 function EventMeta({ order }: { order: Pick<Order, "event_starts_at" | "venue_name"> }) {
   return (
     <>
@@ -44,6 +54,7 @@ export function TicketCard({ order, ticket }: { order: Order; ticket: OrderTicke
     .join(", ");
   return (
     <article className="order-card" aria-label={`Ticket for ${order.event_title}`}>
+      {order.is_test ? <TestOrderNotice /> : null}
       <h2>{order.event_title}</h2>
       <EventMeta order={order} />
       <div className="order-label">Seat Info</div>
@@ -79,6 +90,7 @@ export function OrderListCard({ order }: { order: Order }) {
   const count = order.order_tickets.length;
   return (
     <A className="order-card order-link-card" href={`/account/orders/${encodeURIComponent(order.order_number)}`}>
+      {order.is_test ? <TestOrderNotice compact /> : null}
       <div className="d-flex justify-content-between align-items-start" style={{ gap: 12 }}>
         <h2>{order.event_title}</h2>
         <OrderStatus status={order.status} />

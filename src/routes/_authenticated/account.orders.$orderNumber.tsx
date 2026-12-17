@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { A } from "@/components/site/common";
-import { OrderStatus, OrderSummary, TicketCard } from "@/components/site/orders";
+import { OrderStatus, OrderSummary, TestOrderNotice, TicketCard } from "@/components/site/orders";
 import { fetchMyOrder } from "@/lib/orders";
 
 export const Route = createFileRoute("/_authenticated/account/orders/$orderNumber")({
@@ -51,6 +51,7 @@ function OrderPage() {
             <A href="/account/orders">&lsaquo; My Orders</A>
           </p>
           <h1>Order {order.order_number}</h1>
+          {order.is_test ? <TestOrderNotice /> : null}
           <p className="orders-sub">
             <OrderStatus status={order.status} />
           </p>

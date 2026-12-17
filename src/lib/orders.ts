@@ -19,12 +19,14 @@ export type Order = {
   venue_name: string;
   currency: string;
   status: string;
+  is_test: boolean;
+  user_id: string;
   created_at: string;
   order_tickets: OrderTicket[];
 };
 
 const COLUMNS =
-  "id, order_number, event_title, event_starts_at, venue_name, currency, status, created_at, " +
+  "id, user_id, order_number, event_title, event_starts_at, venue_name, currency, status, is_test, created_at, " +
   "order_tickets(id, section, row_label, seat_label, category, price, booking_fee, sort_order)";
 
 function normalise(row: Order): Order {
