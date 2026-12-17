@@ -14,6 +14,94 @@ export type Database = {
   }
   public: {
     Tables: {
+      order_tickets: {
+        Row: {
+          booking_fee: number
+          category: string
+          created_at: string
+          id: string
+          order_id: string
+          price: number
+          row_label: string
+          seat_label: string
+          section: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          booking_fee?: number
+          category?: string
+          created_at?: string
+          id?: string
+          order_id: string
+          price?: number
+          row_label?: string
+          seat_label?: string
+          section?: string
+          sort_order?: number
+        }
+        Update: {
+          booking_fee?: number
+          category?: string
+          created_at?: string
+          id?: string
+          order_id?: string
+          price?: number
+          row_label?: string
+          seat_label?: string
+          section?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_tickets_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          created_at: string
+          currency: string
+          event_starts_at: string | null
+          event_title: string
+          id: string
+          order_number: string
+          status: string
+          updated_at: string
+          user_id: string
+          venue_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          currency?: string
+          event_starts_at?: string | null
+          event_title: string
+          id?: string
+          order_number: string
+          status?: string
+          updated_at?: string
+          user_id: string
+          venue_name?: string
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          event_starts_at?: string | null
+          event_title?: string
+          id?: string
+          order_number?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+          venue_name?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
