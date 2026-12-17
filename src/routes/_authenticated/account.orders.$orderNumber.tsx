@@ -50,6 +50,7 @@ function OrderPage() {
           <p>
             <A href="/account/orders">&lsaquo; My Orders</A>
           </p>
+          <h1>Order Details</h1>
           <OrderGroup order={order} />
         </div>
       </div>
