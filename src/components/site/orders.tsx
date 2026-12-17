@@ -15,8 +15,10 @@ export function OrderStatus({ status }: { status: string }) {
 export function TestOrderNotice({ compact = false }: { compact?: boolean }) {
   return (
     <div className={"test-order-notice" + (compact ? " is-compact" : "")} role="note">
-      <strong></strong>
-      {compact ? " \u2013 " : " \u2013 "}
+      <strong>TEST ORDER</strong>
+      {compact
+        ? " \u2013 not a real order, not valid for entry"
+        : " \u2013 This is not a real order. These tickets are not valid for entry."}
     </div>
   );
 }
@@ -64,6 +66,11 @@ export function TicketCard({ order, ticket }: { order: Order; ticket: OrderTicke
       <p className="order-line">
         <b>Subtotal:</b> {formatAmount(ticketSubtotal(ticket))}
       </p>
+      {order.is_test ? (
+        <button type="button" className="btn btn-default" disabled>
+          Transfer tickets \u2013 not real (demo only)
+        </button>
+      ) : null}
     </article>
   );
 }
@@ -123,7 +130,7 @@ export function OrderGroup({ order }: { order: Order }) {
             ) : null}
           </div>
         </div>
-        {order.is_test && order.order_tickets.length === 0 ? <TestOrderNotice /> : null}
+        {order.is_test ? <TestOrderNotice /> : null}
         <div className="order-group-tickets">
           {order.order_tickets.map((ticket) => (
             <TicketCard key={ticket.id} order={order} ticket={ticket} />
