@@ -1,4 +1,5 @@
-import { A } from "@/components/site/common";
+import { useState } from "react";
+
 import { type Order, type OrderTicket, formatAmount, formatEventDate, orderTotal, ticketSubtotal } from "@/lib/orders";
 
 function statusLabel(status: string) {
@@ -80,27 +81,58 @@ export function OrderSummary({ order }: { order: Order }) {
   );
 }
 
-/** A row in the order list that opens the order's tickets. */
-export function OrderListCard({ order }: { order: Order }) {
-  const count = order.order_tickets.length;
+function formatOrderDate(iso: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "Asia/Singapore",
+  }).format(new Date(iso));
+}
+
+/**
+ * One order: a black "Order No" bar from edge to edge that folds the order,
+ * then its order date, every ticket in full, and the Ticket Qty. / Total.
+ */
+export function OrderGroup({ order }: { order: Order }) {
+  const [open, setOpen] = useState(true);
+  const bodyId = `order-body-${order.id}`;
+  const cancelled = order.status === "cancelled" || order.status === "refunded";
   return (
-    <A className="order-card order-link-card" href={`/account/orders/${encodeURIComponent(order.order_number)}`}>
-      {order.is_test ? <TestOrderNotice compact /> : null}
-      <div className="d-flex justify-content-between align-items-start" style={{ gap: 12 }}>
-        <h2>{order.event_title}</h2>
-        <OrderStatus status={order.status} />
+    <section className="order-group" aria-label={`Order ${order.order_number}`}>
+      <button
+        type="button"
+        className="order-group-bar"
+        aria-expanded={open}
+        aria-controls={bodyId}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <span>Order No: {order.order_number}</span>
+        <span aria-hidden="true">{open ? "-" : "+"}</span>
+      </button>
+      <div id={bodyId} className="order-group-body" hidden={!open}>
+        <div className="order-summary order-date">
+          <div className="head">Order Date</div>
+          <div className="val">
+            {formatOrderDate(order.created_at)}
+            {cancelled ? (
+              <>
+                {" "}
+                <OrderStatus status={order.status} />
+              </>
+            ) : null}
+          </div>
+        </div>
+        {order.is_test && order.order_tickets.length === 0 ? <TestOrderNotice /> : null}
+        <div className="order-group-tickets">
+          {order.order_tickets.map((ticket) => (
+            <TicketCard key={ticket.id} order={order} ticket={ticket} />
+          ))}
+        </div>
+        <OrderSummary order={order} />
       </div>
-      <EventMeta order={order} />
-      <div className="order-meta">
-        <i className="fa fa-ticket" aria-hidden="true"></i>
-        <span>Order {order.order_number}</span>
-      </div>
-      <div className="order-foot">
-        <span>
-          {count} ticket(s) &middot; <span style={{ color: "#026cdf", fontWeight: 700 }}>View tickets &rsaquo;</span>
-        </span>
-        <span className="amt">{formatAmount(orderTotal(order))}</span>
-      </div>
-    </A>
+    </section>
   );
 }

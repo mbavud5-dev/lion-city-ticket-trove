@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { A } from "@/components/site/common";
-import { OrderStatus, OrderSummary, TicketCard } from "@/components/site/orders";
+import { OrderGroup } from "@/components/site/orders";
 import { fetchMyOrders } from "@/lib/orders";
 
 export const Route = createFileRoute("/_authenticated/account/orders/")({
@@ -42,16 +42,11 @@ function OrdersPage() {
             </A>
           </div>
         ) : (
-          orders.map((order) => (
-            <section key={order.id} className="order-group" aria-label={`Order ${order.order_number}`}>
-              <div className="orders-list">
-                <div className="order-group-head">
-                  <A href={`/account/orders/${encodeURIComponent(order.order_number)}`}>Order {order.order_number}</A>
-                  <OrderStatus status={order.status} />
-                </div>
-                {order.order_tickets.map((ticket) => (
-                  <TicketCard key={ticket.id} order={order} ticket={ticket} />
-                ))}
+          <div className="orders-list">
+            {orders.map((order) => (
+              <OrderGroup key={order.id} order={order} />
+            ))}
+          </div>}
               </div>
               <OrderSummary order={order} />
             </section>
