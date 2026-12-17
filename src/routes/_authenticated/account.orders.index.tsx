@@ -46,11 +46,7 @@ function OrdersPage() {
             {orders.map((order) => (
               <OrderGroup key={order.id} order={order} />
             ))}
-          </div>}
-              </div>
-              <OrderSummary order={order} />
-            </section>
-          ))
+          </div>
         )}
       </div>
     </section>
