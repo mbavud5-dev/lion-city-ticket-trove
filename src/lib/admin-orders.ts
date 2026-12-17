@@ -13,7 +13,7 @@ export type TicketInput = {
 };
 
 export type OrderInput = {
-  id?: string;
+  id?: string | undefined;
   user_id: string;
   order_number: string;
   event_title: string;
