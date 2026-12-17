@@ -10,8 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as PurchaseRouteImport } from './routes/purchase'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TermsOfUseRouteImport } from './routes/terms-of-use'
 import { Route as ActivityIndexRouteImport } from './routes/activity.index'
 import { Route as ActivityKeywordRouteImport } from './routes/activity.$keyword'
@@ -20,10 +23,20 @@ import { Route as CategoriesIndexRouteImport } from './routes/categories.index'
 import { Route as CategoriesSlugRouteImport } from './routes/categories.$slug'
 import { Route as VenuesIndexRouteImport } from './routes/venues.index'
 import { Route as VenuesSlugRouteImport } from './routes/venues.$slug'
+import { Route as AuthenticatedActivityDetailIdRouteImport } from './routes/_authenticated/activity.detail.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsRoute = NewsRouteImport.update({
@@ -34,6 +47,11 @@ const NewsRoute = NewsRouteImport.update({
 const PurchaseRoute = PurchaseRouteImport.update({
   id: '/purchase',
   path: '/purchase',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsOfUseRoute = TermsOfUseRouteImport.update({
@@ -76,11 +94,19 @@ const VenuesSlugRoute = VenuesSlugRouteImport.update({
   path: '/venues/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedActivityDetailIdRoute =
+  AuthenticatedActivityDetailIdRouteImport.update({
+    id: '/activity/detail/$id',
+    path: '/activity/detail/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
   '/news': typeof NewsRoute
   '/purchase': typeof PurchaseRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/terms-of-use': typeof TermsOfUseRoute
   '/activity/$keyword': typeof ActivityKeywordRoute
   '/activity/latest': typeof ActivityLatestRoute
@@ -89,11 +115,14 @@ export interface FileRoutesByFullPath {
   '/activity/': typeof ActivityIndexRoute
   '/categories/': typeof CategoriesIndexRoute
   '/venues/': typeof VenuesIndexRoute
+  '/activity/detail/$id': typeof AuthenticatedActivityDetailIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
   '/news': typeof NewsRoute
   '/purchase': typeof PurchaseRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/terms-of-use': typeof TermsOfUseRoute
   '/activity/$keyword': typeof ActivityKeywordRoute
   '/activity/latest': typeof ActivityLatestRoute
@@ -102,12 +131,16 @@ export interface FileRoutesByTo {
   '/activity': typeof ActivityIndexRoute
   '/categories': typeof CategoriesIndexRoute
   '/venues': typeof VenuesIndexRoute
+  '/activity/detail/$id': typeof AuthenticatedActivityDetailIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/login': typeof LoginRoute
   '/news': typeof NewsRoute
   '/purchase': typeof PurchaseRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/terms-of-use': typeof TermsOfUseRoute
   '/activity/$keyword': typeof ActivityKeywordRoute
   '/activity/latest': typeof ActivityLatestRoute
@@ -116,13 +149,16 @@ export interface FileRoutesById {
   '/activity/': typeof ActivityIndexRoute
   '/categories/': typeof CategoriesIndexRoute
   '/venues/': typeof VenuesIndexRoute
+  '/_authenticated/activity/detail/$id': typeof AuthenticatedActivityDetailIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/login'
     | '/news'
     | '/purchase'
+    | '/reset-password'
     | '/terms-of-use'
     | '/activity/$keyword'
     | '/activity/latest'
@@ -131,11 +167,14 @@ export interface FileRouteTypes {
     | '/activity/'
     | '/categories/'
     | '/venues/'
+    | '/activity/detail/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/login'
     | '/news'
     | '/purchase'
+    | '/reset-password'
     | '/terms-of-use'
     | '/activity/$keyword'
     | '/activity/latest'
@@ -144,11 +183,15 @@ export interface FileRouteTypes {
     | '/activity'
     | '/categories'
     | '/venues'
+    | '/activity/detail/$id'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/login'
     | '/news'
     | '/purchase'
+    | '/reset-password'
     | '/terms-of-use'
     | '/activity/$keyword'
     | '/activity/latest'
@@ -157,12 +200,16 @@ export interface FileRouteTypes {
     | '/activity/'
     | '/categories/'
     | '/venues/'
+    | '/_authenticated/activity/detail/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  LoginRoute: typeof LoginRoute
   NewsRoute: typeof NewsRoute
   PurchaseRoute: typeof PurchaseRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   TermsOfUseRoute: typeof TermsOfUseRoute
   ActivityKeywordRoute: typeof ActivityKeywordRoute
   ActivityLatestRoute: typeof ActivityLatestRoute
@@ -182,6 +229,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/news': {
       id: '/news'
       path: '/news'
@@ -194,6 +255,13 @@ declare module '@tanstack/react-router' {
       path: '/purchase'
       fullPath: '/purchase'
       preLoaderRoute: typeof PurchaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms-of-use': {
@@ -252,13 +320,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VenuesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/activity/detail/$id': {
+      id: '/_authenticated/activity/detail/$id'
+      path: '/activity/detail/$id'
+      fullPath: '/activity/detail/$id'
+      preLoaderRoute: typeof AuthenticatedActivityDetailIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedActivityDetailIdRoute: typeof AuthenticatedActivityDetailIdRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedActivityDetailIdRoute: AuthenticatedActivityDetailIdRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  LoginRoute: LoginRoute,
   NewsRoute: NewsRoute,
   PurchaseRoute: PurchaseRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   TermsOfUseRoute: TermsOfUseRoute,
   ActivityKeywordRoute: ActivityKeywordRoute,
   ActivityLatestRoute: ActivityLatestRoute,
