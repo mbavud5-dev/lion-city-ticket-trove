@@ -62,8 +62,29 @@ export async function fetchMyOrder(orderNumber: string): Promise<Order | null> {
   return data ? normalise(data as unknown as Order) : null;
 }
 
-export function ticketSubtotal(ticket: Pick<OrderTicket, "price" | "booking_fee">): number {
-  return Math.round((ticket.price + ticket.booking_fee) * 100) / 100;
+/** Seats one ticket entry covers: "1, 2, 3" is 3, "5-8" is 4, a single or empty seat is 1. */
+export function seatCount(ticket: Pick<OrderTicket, "seat_label">): number {
+  const count = ticket.seat_label
+    .split(/[,;&]|\band\b/i)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .reduce((sum, part) => {
+      const range = part.match(/^(\d+)\s*(?:-|\u2013|to)\s*(\d+)$/i);
+      if (!range) return sum + 1;
+      const span = Number(range[2]) - Number(range[1]) + 1;
+      return sum + (span >= 1 && span <= 100 ? span : 1);
+    }, 0);
+  return Math.max(1, count);
+}
+
+/** Tickets in the order, counting every seat of every entry. */
+export function ticketQuantity(order: Pick<Order, "order_tickets">): number {
+  return order.order_tickets.reduce((sum, t) => sum + seatCount(t), 0);
+}
+
+/** Price and booking fee are per seat; the subtotal covers every seat of the entry. */
+export function ticketSubtotal(ticket: Pick<OrderTicket, "price" | "booking_fee" | "seat_label">): number {
+  return Math.round((ticket.price + ticket.booking_fee) * seatCount(ticket) * 100) / 100;
 }
 
 export function orderTotal(order: Pick<Order, "order_tickets">): number {

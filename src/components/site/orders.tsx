@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { type Order, type OrderTicket, formatEventDate, formatOrderAmount, orderTotal, ticketSubtotal } from "@/lib/orders";
+import { type Order, type OrderTicket, formatEventDate, formatOrderAmount, orderTotal, ticketQuantity, ticketSubtotal } from "@/lib/orders";
 
 function statusLabel(status: string) {
   return status.replace(/_/g, " ");
@@ -73,7 +73,7 @@ export function OrderSummary({ order }: { order: Order }) {
   return (
     <div className="order-summary">
       <div className="head">Ticket Qty.</div>
-      <div className="val">{order.order_tickets.length} ticket(s)</div>
+      <div className="val">{ticketQuantity(order)} ticket(s)</div>
       <div className="head">Total</div>
       <div className="val total">
         {formatOrderAmount(orderTotal(order), order.currency)}

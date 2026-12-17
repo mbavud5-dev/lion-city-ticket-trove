@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { A } from "@/components/site/common";
 import { OrderStatus } from "@/components/site/orders";
 import { fetchAllOrders, listCustomers } from "@/lib/admin-orders";
-import { formatAmount, formatEventDate, orderTotal } from "@/lib/orders";
+import { formatAmount, formatEventDate, orderTotal, ticketQuantity } from "@/lib/orders";
 
 export const Route = createFileRoute("/_authenticated/admin/orders/")({
   loader: async () => {
@@ -96,7 +96,7 @@ function AdminOrders() {
                           {o.venue_name ? ` \u00b7 ${o.venue_name}` : ""}
                         </div>
                       </td>
-                      <td>{o.order_tickets.length}</td>
+                      <td>{ticketQuantity(o)}</td>
                       <td>
                         {o.currency} {formatAmount(orderTotal(o))}
                       </td>
