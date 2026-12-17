@@ -6,8 +6,6 @@ export type OrderTicket = {
   row_label: string;
   seat_label: string;
   category: string;
-  sale_type: string;
-  eticket_available: boolean;
   price: number;
   booking_fee: number;
   sort_order: number;
@@ -29,7 +27,7 @@ export type Order = {
 
 const COLUMNS =
   "id, user_id, order_number, event_title, event_starts_at, venue_name, currency, status, is_test, created_at, " +
-  "order_tickets(id, section, row_label, seat_label, category, sale_type, eticket_available, price, booking_fee, sort_order)";
+  "order_tickets(id, section, row_label, seat_label, category, price, booking_fee, sort_order)";
 
 export function normalise(row: Order): Order {
   return {
@@ -75,20 +73,20 @@ export function formatAmount(value: number): string {
   return Number.isInteger(value) ? String(value) : value.toFixed(2);
 }
 
-/** "19 Dec 2026 (Sat), 07:00 pm" in Singapore time, the way tickets write event dates. */
+/** "Sat, Dec 19, 7:00 PM" in Singapore time, the way the site writes event dates. */
 export function formatEventDate(iso: string | null): string {
   if (!iso) return "Date to be announced";
-  const parts = new Intl.DateTimeFormat("en-GB", {
+  const date = new Date(iso);
+  const day = new Intl.DateTimeFormat("en-US", {
     weekday: "short",
-    day: "numeric",
     month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h12",
+    day: "numeric",
     timeZone: "Asia/Singapore",
-  }).formatToParts(new Date(iso));
-  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
-  const hour = get("hour").padStart(2, "0");
-  return `${get("day")} ${get("month")} ${get("year")} (${get("weekday")}), ${hour}:${get("minute")} ${get("dayPeriod").toLowerCase()}`;
+  }).format(date);
+  const time = new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "Asia/Singapore",
+  }).format(date);
+  return `${day}, ${time}`;
 }

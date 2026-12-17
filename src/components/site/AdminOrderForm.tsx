@@ -19,15 +19,7 @@ import {
 import type { Order } from "@/lib/orders";
 import { EVENTS, VENUES } from "@/lib/site-data";
 
-const CATEGORY_HINTS = ["VIP", "Soundcheck VIP", "CAT 1", "CAT 2", "CAT 3", "CAT 4", "Standard", "General Admission"];
-const SALE_TYPE_HINTS = [
-  "Weverse Presale - VIP",
-  "Weverse Presale - CAT 1",
-  "Soundcheck VIP",
-  "Fan Club Presale",
-  "Live Nation Presale",
-  "General Sale",
-];
+const CATEGORY_HINTS = ["VIP", "CAT 1", "CAT 2", "CAT 3", "CAT 4", "Standard", "General Admission"];
 
 /** A ticket as typed in the form: amounts stay text until the order is saved. */
 type FormTicket = Omit<TicketInput, "price" | "booking_fee"> & { price: string; booking_fee: string };
@@ -37,8 +29,6 @@ const emptyTicket = (): FormTicket => ({
   row_label: "",
   seat_label: "",
   category: "",
-  sale_type: "",
-  eticket_available: true,
   price: "",
   booking_fee: "",
 });
@@ -63,8 +53,6 @@ export function AdminOrderForm({ order }: Props) {
           row_label: t.row_label,
           seat_label: t.seat_label,
           category: t.category,
-          sale_type: t.sale_type,
-          eticket_available: t.eticket_available,
           price: String(t.price),
           booking_fee: String(t.booking_fee),
         }))
@@ -138,7 +126,7 @@ export function AdminOrderForm({ order }: Props) {
     <form onSubmit={(e) => void submit(e)} className="admin-wrap" noValidate>
       <TestOrderNotice />
       <p>
-        Orders saved here are always marked <b>TEST ORDER</b>, and the customer sees that label on the order and on every ticket.
+        Orders saved here are always marked <b>.</b>, and the customer sees that label on the order and on every ticket.
       </p>
       <div className="admin-form">
         <h2>Order</h2>
@@ -212,11 +200,6 @@ export function AdminOrderForm({ order }: Props) {
             <option key={c} value={c} />
           ))}
         </datalist>
-        <datalist id="ao-sale-types">
-          {SALE_TYPE_HINTS.map((c) => (
-            <option key={c} value={c} />
-          ))}
-        </datalist>
         {tickets.map((t, i) => (
           <div className="admin-ticket" key={i}>
             <div className="admin-grid">
@@ -227,15 +210,6 @@ export function AdminOrderForm({ order }: Props) {
                   list="ao-categories"
                   value={t.category}
                   onChange={(e) => update(i, { category: e.target.value })}
-                />
-              </div>
-              <div>
-                <label htmlFor={`t-sale-${i}`}>Sale type (e.g. Weverse Presale - VIP)</label>
-                <input
-                  id={`t-sale-${i}`}
-                  list="ao-sale-types"
-                  value={t.sale_type}
-                  onChange={(e) => update(i, { sale_type: e.target.value })}
                 />
               </div>
               <div>
@@ -279,15 +253,6 @@ export function AdminOrderForm({ order }: Props) {
                 />
               </div>
             </div>
-            <label className="admin-check" htmlFor={`t-eticket-${i}`}>
-              <input
-                id={`t-eticket-${i}`}
-                type="checkbox"
-                checked={t.eticket_available}
-                onChange={(e) => update(i, { eticket_available: e.target.checked })}
-              />{" "}
-              E-ticket available
-            </label>
             {tickets.length > 1 ? (
               <button
                 type="button"

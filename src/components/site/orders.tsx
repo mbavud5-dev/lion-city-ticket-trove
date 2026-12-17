@@ -28,7 +28,10 @@ function EventMeta({ order }: { order: Pick<Order, "event_starts_at" | "venue_na
     <>
       <div className="order-meta">
         <i className="fa fa-calendar" aria-hidden="true"></i>
-        <span>{formatEventDate(order.event_starts_at)}</span>
+        <span>
+          {formatEventDate(order.event_starts_at)}
+          {order.venue_name ? ` \u00b7 ${order.venue_name}` : ""}
+        </span>
       </div>
       {order.venue_name ? (
         <div className="order-meta">
@@ -55,9 +58,7 @@ export function TicketCard({ order, ticket }: { order: Order; ticket: OrderTicke
       {seat ? <p className="order-value">{seat}</p> : null}
       <div className="order-label">Ticket Info</div>
       <p className="order-value">
-        {[[ticket.category, ticket.sale_type].filter(Boolean).join(" / "), ticket.price ? `$${formatAmount(ticket.price)}` : ""]
-          .filter(Boolean)
-          .join(" ")}
+        {[ticket.category, ticket.price ? `$${formatAmount(ticket.price)}` : ""].filter(Boolean).join(" ")}
       </p>
       <p className="order-line">
         <b>Booking Fee:</b> {formatAmount(ticket.booking_fee)}
@@ -65,11 +66,6 @@ export function TicketCard({ order, ticket }: { order: Order; ticket: OrderTicke
       <p className="order-line">
         <b>Subtotal:</b> {formatAmount(ticketSubtotal(ticket))}
       </p>
-      {ticket.eticket_available ? (
-        <p className="order-eticket">
-          <i className="fa fa-mobile" aria-hidden="true"></i> E-ticket available
-        </p>
-      ) : null}
       {order.is_test ? (
         <button type="button" className="btn btn-default" disabled>
           Transfer tickets – not real (demo only)

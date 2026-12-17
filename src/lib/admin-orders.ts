@@ -8,8 +8,6 @@ export type TicketInput = {
   row_label: string;
   seat_label: string;
   category: string;
-  sale_type: string;
-  eticket_available: boolean;
   price: number;
   booking_fee: number;
 };
@@ -43,7 +41,7 @@ export async function listCustomers(): Promise<Customer[]> {
 
 const COLUMNS =
   "id, user_id, order_number, event_title, event_starts_at, venue_name, currency, status, is_test, created_at, " +
-  "order_tickets(id, section, row_label, seat_label, category, sale_type, eticket_available, price, booking_fee, sort_order)";
+  "order_tickets(id, section, row_label, seat_label, category, price, booking_fee, sort_order)";
 
 /** Every order, newest first. Only an administrator's session can read other customers' rows. */
 export async function fetchAllOrders(): Promise<Order[]> {
@@ -97,8 +95,6 @@ export async function saveTestOrder(input: OrderInput): Promise<string> {
       row_label: t.row_label.trim(),
       seat_label: t.seat_label.trim(),
       category: t.category.trim(),
-      sale_type: t.sale_type.trim(),
-      eticket_available: t.eticket_available,
       price: t.price,
       booking_fee: t.booking_fee,
       sort_order: index,
