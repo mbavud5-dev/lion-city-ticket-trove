@@ -41,7 +41,7 @@ describe("Ticket details", () => {
     render(<><TicketCard order={order} ticket={seats} /><OrderSummary order={order} /></>);
     expect(screen.getByText("Row 32, Seat 1, 2,3")).toBeInTheDocument();
     expect(screen.getByText("3 ticket(s)")).toBeInTheDocument();
-    expect(screen.getByText("$1,224.00")).toBeInTheDocument();
+    expect(screen.getAllByText("$1,224.00")).toHaveLength(2); // subtotal and total
   });
 
   it("writes the event date with the day of the week, in Singapore time", () => {
