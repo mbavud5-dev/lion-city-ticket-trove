@@ -48,3 +48,29 @@
 .order-link-card .order-foot .amt { color: #c2185b; font-weight: 700; font-size: 18px; }
 .orders-empty { text-align: center; padding: 48px 16px; color: #4a4a4a; max-width: 720px; margin: 0 auto; }
 .orders-empty .btn { margin-top: 12px; }
+.test-order-notice {
+  background: #fff4cc;
+  border: 1px solid #e0b400;
+  color: #5c4400;
+  border-radius: 3px;
+  padding: 8px 12px;
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.test-order-notice.is-compact { padding: 4px 10px; font-size: 12px; display: inline-block; }
+/* Admin screens */
+.admin-page .admin-wrap { max-width: 960px; margin: 0 auto; }
+.admin-page .admin-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.admin-page table { width: 100%; background: #fff; border: 1px solid #e3e3e3; border-collapse: collapse; font-size: 14px; }
+.admin-page th, .admin-page td { padding: 8px 10px; border-bottom: 1px solid #efefef; text-align: left; vertical-align: top; }
+.admin-page th { background: #f1f1f1; color: #4a4a4a; }
+.admin-page .admin-scroll { overflow-x: auto; }
+.admin-page .admin-form { background: #fff; border: 1px solid #e3e3e3; padding: 16px 20px; margin-bottom: 16px; }
+.admin-page .admin-form h2 { font-size: 18px; margin: 0 0 12px; }
+.admin-page .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.admin-page label { display: block; font-size: 13px; font-weight: 700; color: #4a4a4a; margin-bottom: 4px; }
+.admin-page input, .admin-page select { width: 100%; padding: 8px 10px; border: 1px solid #c9c9c9; border-radius: 3px; font-size: 15px; background: #fff; }
+.admin-page .admin-ticket { border: 1px solid #e3e3e3; background: #fafafa; padding: 12px; margin-bottom: 12px; }
+.admin-page .admin-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.admin-page .admin-error { color: #b3261e; margin: 8px 0; }
+.admin-page .admin-search { max-width: 320px; }

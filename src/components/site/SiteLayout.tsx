@@ -588,6 +588,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                       <A href="/account/orders" onClick={() => setAcctOpen(false)}>
                         My Orders
                       </A>
+                      {auth.isAdmin ? (
+                        <A href="/admin/orders" onClick={() => setAcctOpen(false)}>
+                          Admin
+                        </A>
+                      ) : null}
                       <a
                         href="#sign-out"
                         role="button"
@@ -679,6 +684,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <li className="nav-item accessible-megamenu-top-nav-item">
                 <A className="en" href="/account/orders">
                   My Orders
+                </A>
+              </li>
+            ) : null}
+            {auth.isAdmin ? (
+              <li className="nav-item accessible-megamenu-top-nav-item">
+                <A className="en" href="/admin/orders">
+                  Admin
                 </A>
               </li>
             ) : null}

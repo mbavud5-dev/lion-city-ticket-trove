@@ -15,6 +15,13 @@
       "when": 1797519830908,
       "tag": "0001_create_orders_and_tickets",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797520864097,
+      "tag": "0002_admin_role_and_test_orders",
+      "breakpoints": true
     }
   ]
 }
