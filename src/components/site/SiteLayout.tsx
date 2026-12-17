@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { useRouter } from "@tanstack/react-router";
-
 import { supabase } from "@/integrations/supabase/client";
 import { useSiteAuth } from "@/hooks/use-site-auth";
 import { COUNTRIES, EVENTS } from "@/lib/site-data";
+import { byteLength, highlightParts } from "@/lib/site-utils";
 import {
   A,
   BUBBLE,
@@ -17,6 +17,15 @@ import {
   PRIVACY_URL,
 } from "@/components/site/common";
 
+const ICON_USER = (
+  <svg aria-hidden="true" focusable="false" width="24px" height="24px" viewBox="0 0 24 24">
+    <path
+      d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 18.7a8.7 8.7 0 01-5.62-2.06l.07-.09c1.19-1.48 2.9-2.12 5.55-2.12s4.38.63 5.58 2.09l.07.09A8.66 8.66 0 0112 20.7zm6.51-2.95l-.05-.06C17 16 14.87 15.16 12 15.16S7 16 5.53 17.69v.06a8.71 8.71 0 1113 0z M12 6a4 4 0 104 4 4 4 0 00-4-4zm0 6.7a2.7 2.7 0 112.7-2.7 2.7 2.7 0 01-2.7 2.7z"
+      fill="#FFFFFF"
+    />
+  </svg>
+);
+
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [locOpen, setLocOpen] = useState(false);
   const [countryOpen, setCountryOpen] = useState(false);
@@ -28,6 +37,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   const [searchFocus, setSearchFocus] = useState(false);
   const [search, setSearch] = useState("");
   const [footerOpen, setFooterOpen] = useState<string | null>(null);
+  const [acctOpen, setAcctOpen] = useState(false);
+  const auth = useSiteAuth();
+  const router = useRouter();
   const searchRef = useRef<HTMLUListElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
@@ -95,8 +107,22 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       window.alert("Please do not use / in your search keywords.");
       return;
     }
-    window.location.href = `/activity/${encodeURIComponent(keyword)}`;
+    setSearchFocus(false);
+    router.history.push(keyword ? `/activity/${encodeURIComponent(keyword)}` : "/activity");
   };
+
+  const signOut = async () => {
+    setAcctOpen(false);
+    closeOverlays();
+    await supabase.auth.signOut();
+    router.history.push("/");
+  };
+
+  const query = search.trim();
+  const tooShort = byteLength(query) < 2;
+  const suggestions = tooShort
+    ? []
+    : EVENTS.filter((event) => event.title.toLowerCase().includes(query.toLowerCase())).slice(0, 8);
 
   const footerToggle = (id: string, label: string) => (
     <>
@@ -504,33 +530,75 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                     </div>
                     <div
                       className="searchResultBox"
-                      style={{
-                        display: searchFocus && search.trim().length === 1 ? "block" : "none",
-                      }}
+                      style={{ display: searchFocus && query ? "block" : "none" }}
                     >
-                      <h4 className="searchTitle">Type at least 2 characters</h4>
-                      <ul id="searchResult" className="whiteBox" />
+                      <h4 className="searchTitle">
+                        {tooShort
+                          ? "Type at least 2 characters"
+                          : suggestions.length
+                            ? "Search suggestions"
+                            : "No results found"}
+                      </h4>
+                      <ul id="searchResult" className="whiteBox" role="listbox">
+                        {suggestions.map((event) => (
+                          <li key={event.slug}>
+                            <A
+                              href={`/activity/detail/${event.slug}`}
+                              onClick={() => setSearchFocus(false)}
+                            >
+                              {highlightParts(event.title, query).map((part, i) =>
+                                part.match ? <b key={i}>{part.text}</b> : part.text,
+                              )}
+                              <Chevron />
+                            </A>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
                 </li>
               </ul>
               <ul className="nav-info">
-                <li className="account-login text-center dropdown">
-                  <A href="/login">
-                    <svg
-                      aria-hidden="true"
-                      focusable="false"
-                      width="24px"
-                      height="24px"
-                      viewBox="0 0 24 24"
+                <li
+                  className="account-login text-center dropdown"
+                  onMouseEnter={() => setAcctOpen(true)}
+                  onMouseLeave={() => setAcctOpen(false)}
+                >
+                  {auth.user ? (
+                    <a
+                      href="#account"
+                      aria-haspopup="true"
+                      aria-expanded={acctOpen}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        setAcctOpen(!acctOpen);
+                      }}
                     >
-                      <path
-                        d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 18.7a8.7 8.7 0 01-5.62-2.06l.07-.09c1.19-1.48 2.9-2.12 5.55-2.12s4.38.63 5.58 2.09l.07.09A8.66 8.66 0 0112 20.7zm6.51-2.95l-.05-.06C17 16 14.87 15.16 12 15.16S7 16 5.53 17.69v.06a8.71 8.71 0 1113 0z M12 6a4 4 0 104 4 4 4 0 00-4-4zm0 6.7a2.7 2.7 0 112.7-2.7 2.7 2.7 0 01-2.7 2.7z"
-                        fill="#FFFFFF"
-                      />
-                    </svg>
-                    <span>Sign In/Register</span>
-                  </A>
+                      {ICON_USER}
+                      <span>{auth.firstName || "My account"}</span>
+                    </a>
+                  ) : (
+                    <A href="/login">
+                      {ICON_USER}
+                      <span>Sign In/Register</span>
+                    </A>
+                  )}
+                  {auth.user ? (
+                    <div id="accountFunc" style={{ display: acctOpen ? "block" : "none" }}>
+                      <div>{auth.name}</div>
+                      <hr />
+                      <a
+                        href="#sign-out"
+                        role="button"
+                        onClick={(event) => {
+                          event.preventDefault();
+                          void signOut();
+                        }}
+                      >
+                        Sign Out
+                      </a>
+                    </div>
+                  ) : null}
                 </li>
               </ul>
             </div>
@@ -607,9 +675,23 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </ul>
           <ul className="nav navbar-nav bottom-nav">
             <li className="nav-item accessible-megamenu-top-nav-item">
-              <A className="en" href="/login">
-                Sign In/Register
-              </A>
+              {auth.user ? (
+                <a
+                  className="en"
+                  href="#sign-out"
+                  role="button"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    void signOut();
+                  }}
+                >
+                  Sign Out
+                </a>
+              ) : (
+                <A className="en" href="/login">
+                  Sign In/Register
+                </A>
+              )}
             </li>
           </ul>
         </nav>
