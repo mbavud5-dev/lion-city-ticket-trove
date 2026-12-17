@@ -31,3 +31,4 @@ use the editor.
 
 ## Imported site
 - The imported site's own stylesheets and fonts live in public/site-assets and are linked from the route's head(), not bundled through src/styles.css: they are global Bootstrap-era CSS that must not leak into other routes. public/site-assets/css/local-fixes.css holds overrides where a site class name collides with a Tailwind utility.
+- Image URLs in src/lib/site-data.ts are absolute (the published Lovable origin + /__l5e/assets-v1/...), not relative: the site is also deployed on Vercel, where relative asset paths 404.
