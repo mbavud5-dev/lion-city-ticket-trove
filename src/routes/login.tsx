@@ -219,7 +219,7 @@ function LoginPage() {
                     ) : null}
                   </div>
                 ) : null}
-                <button type="submit" className="btn btn-primary w-100 text-bold" disabled={busy}>
+                <button type="submit" className="btn btn-primary w-100 text-bold m-0" disabled={busy}>
                   {busy
                     ? "Please wait…"
                     : mode === "signin"
