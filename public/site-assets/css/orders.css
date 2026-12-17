@@ -49,15 +49,11 @@
 .orders-empty { text-align: center; padding: 48px 16px; color: #4a4a4a; max-width: 720px; margin: 0 auto; }
 .orders-empty .btn { margin-top: 12px; }
 .test-order-notice {
-  background: #fff4cc;
-  border: 1px solid #e0b400;
-  color: #5c4400;
-  border-radius: 3px;
-  padding: 8px 12px;
+  color: #262626;
   margin: 0 0 12px;
   font-size: 14px;
 }
-.test-order-notice.is-compact { padding: 4px 10px; font-size: 12px; display: inline-block; }
+.test-order-notice.is-compact { font-size: 12px; display: inline-block; margin: 0; }
 /* Admin screens */
 .admin-page .admin-wrap { max-width: 960px; margin: 0 auto; }
 .admin-page .admin-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
