@@ -70,11 +70,6 @@ export function TicketCard({ order, ticket }: { order: Order; ticket: OrderTicke
           <i className="fa fa-mobile" aria-hidden="true"></i> E-ticket available
         </p>
       ) : null}
-      {order.is_test ? (
-        <button type="button" className="btn btn-default" disabled>
-          Transfer tickets – not real (demo only)
-        </button>
-      ) : null}
     </article>
   );
 }
@@ -85,7 +80,15 @@ export function OrderSummary({ order }: { order: Order }) {
       <div className="head">Ticket Qty.</div>
       <div className="val">{order.order_tickets.length} ticket(s)</div>
       <div className="head">Total</div>
-      <div className="val total">{formatAmount(orderTotal(order))}</div>
+      <div className="val total">
+        {new Intl.NumberFormat("en-SG", {
+          style: "currency",
+          currency: order.currency,
+          currencyDisplay: "narrowSymbol",
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }).format(orderTotal(order))}
+      </div>
     </div>
   );
 }
