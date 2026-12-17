@@ -1,0 +1,5 @@
+/* The site's Bootstrap "collapse" class shares its name with a Tailwind utility
+   that sets visibility: collapse; keep Bootstrap's meaning on this page. */
+.collapse {
+  visibility: visible;
+}
