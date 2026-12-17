@@ -1,5 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
-import { type Order, normalise_for_admin } from "@/lib/orders";
+import { type Order, normalise } from "@/lib/orders";
 
 export type Customer = { id: string; email: string; first_name: string; last_name: string };
 
@@ -51,13 +51,13 @@ export async function fetchAllOrders(): Promise<Order[]> {
     .order("created_at", { ascending: false })
     .limit(500);
   if (error) throw new Error(error.message);
-  return ((data ?? []) as unknown as Order[]).map(normalise_for_admin);
+  return ((data ?? []) as unknown as Order[]).map(normalise);
 }
 
 export async function fetchOrderById(id: string): Promise<Order | null> {
   const { data, error } = await supabase.from("orders").select(COLUMNS).eq("id", id).maybeSingle();
   if (error) throw new Error(error.message);
-  return data ? normalise_for_admin(data as unknown as Order) : null;
+  return data ? normalise(data as unknown as Order) : null;
 }
 
 export function newTestOrderNumber(): string {

@@ -29,7 +29,7 @@ const COLUMNS =
   "id, user_id, order_number, event_title, event_starts_at, venue_name, currency, status, is_test, created_at, " +
   "order_tickets(id, section, row_label, seat_label, category, price, booking_fee, sort_order)";
 
-function normalise(row: Order): Order {
+export function normalise(row: Order): Order {
   return {
     ...row,
     order_tickets: [...(row.order_tickets ?? [])]
@@ -37,8 +37,6 @@ function normalise(row: Order): Order {
       .sort((a, b) => a.sort_order - b.sort_order),
   };
 }
-
-export const normalise_for_admin = normalise;
 
 /** The signed-in customer's orders, newest first. Row-level security limits the rows to their own. */
 export async function fetchMyOrders(): Promise<Order[]> {
