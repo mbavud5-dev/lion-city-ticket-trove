@@ -16,6 +16,7 @@ import { Route as NewsRouteImport } from './routes/news'
 import { Route as PurchaseRouteImport } from './routes/purchase'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TermsOfUseRouteImport } from './routes/terms-of-use'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ActivityIndexRouteImport } from './routes/activity.index'
 import { Route as ActivityKeywordRouteImport } from './routes/activity.$keyword'
 import { Route as ActivityLatestRouteImport } from './routes/activity.latest'
@@ -26,6 +27,9 @@ import { Route as VenuesSlugRouteImport } from './routes/venues.$slug'
 import { Route as AuthenticatedAccountOrdersIndexRouteImport } from './routes/_authenticated/account.orders.index'
 import { Route as AuthenticatedAccountOrdersOrderNumberRouteImport } from './routes/_authenticated/account.orders.$orderNumber'
 import { Route as AuthenticatedActivityDetailIdRouteImport } from './routes/_authenticated/activity.detail.$id'
+import { Route as AuthenticatedAdminOrdersIndexRouteImport } from './routes/_authenticated/admin.orders.index'
+import { Route as AuthenticatedAdminOrdersIdRouteImport } from './routes/_authenticated/admin.orders.$id'
+import { Route as AuthenticatedAdminOrdersNewRouteImport } from './routes/_authenticated/admin.orders.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -60,6 +64,11 @@ const TermsOfUseRoute = TermsOfUseRouteImport.update({
   id: '/terms-of-use',
   path: '/terms-of-use',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ActivityIndexRoute = ActivityIndexRouteImport.update({
   id: '/activity/',
@@ -114,6 +123,24 @@ const AuthenticatedActivityDetailIdRoute =
     path: '/activity/detail/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminOrdersIndexRoute =
+  AuthenticatedAdminOrdersIndexRouteImport.update({
+    id: '/orders/',
+    path: '/orders/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminOrdersIdRoute =
+  AuthenticatedAdminOrdersIdRouteImport.update({
+    id: '/orders/$id',
+    path: '/orders/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminOrdersNewRoute =
+  AuthenticatedAdminOrdersNewRouteImport.update({
+    id: '/orders/new',
+    path: '/orders/new',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -122,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/purchase': typeof PurchaseRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms-of-use': typeof TermsOfUseRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/activity/$keyword': typeof ActivityKeywordRoute
   '/activity/latest': typeof ActivityLatestRoute
   '/categories/$slug': typeof CategoriesSlugRoute
@@ -131,7 +159,10 @@ export interface FileRoutesByFullPath {
   '/venues/': typeof VenuesIndexRoute
   '/account/orders/$orderNumber': typeof AuthenticatedAccountOrdersOrderNumberRoute
   '/activity/detail/$id': typeof AuthenticatedActivityDetailIdRoute
+  '/admin/orders/$id': typeof AuthenticatedAdminOrdersIdRoute
+  '/admin/orders/new': typeof AuthenticatedAdminOrdersNewRoute
   '/account/orders/': typeof AuthenticatedAccountOrdersIndexRoute
+  '/admin/orders/': typeof AuthenticatedAdminOrdersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -140,6 +171,7 @@ export interface FileRoutesByTo {
   '/purchase': typeof PurchaseRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms-of-use': typeof TermsOfUseRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/activity/$keyword': typeof ActivityKeywordRoute
   '/activity/latest': typeof ActivityLatestRoute
   '/categories/$slug': typeof CategoriesSlugRoute
@@ -149,7 +181,10 @@ export interface FileRoutesByTo {
   '/venues': typeof VenuesIndexRoute
   '/account/orders/$orderNumber': typeof AuthenticatedAccountOrdersOrderNumberRoute
   '/activity/detail/$id': typeof AuthenticatedActivityDetailIdRoute
+  '/admin/orders/$id': typeof AuthenticatedAdminOrdersIdRoute
+  '/admin/orders/new': typeof AuthenticatedAdminOrdersNewRoute
   '/account/orders': typeof AuthenticatedAccountOrdersIndexRoute
+  '/admin/orders': typeof AuthenticatedAdminOrdersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -160,6 +195,7 @@ export interface FileRoutesById {
   '/purchase': typeof PurchaseRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms-of-use': typeof TermsOfUseRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/activity/$keyword': typeof ActivityKeywordRoute
   '/activity/latest': typeof ActivityLatestRoute
   '/categories/$slug': typeof CategoriesSlugRoute
@@ -169,7 +205,10 @@ export interface FileRoutesById {
   '/venues/': typeof VenuesIndexRoute
   '/_authenticated/account/orders/$orderNumber': typeof AuthenticatedAccountOrdersOrderNumberRoute
   '/_authenticated/activity/detail/$id': typeof AuthenticatedActivityDetailIdRoute
+  '/_authenticated/admin/orders/$id': typeof AuthenticatedAdminOrdersIdRoute
+  '/_authenticated/admin/orders/new': typeof AuthenticatedAdminOrdersNewRoute
   '/_authenticated/account/orders/': typeof AuthenticatedAccountOrdersIndexRoute
+  '/_authenticated/admin/orders/': typeof AuthenticatedAdminOrdersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -180,6 +219,7 @@ export interface FileRouteTypes {
     | '/purchase'
     | '/reset-password'
     | '/terms-of-use'
+    | '/admin'
     | '/activity/$keyword'
     | '/activity/latest'
     | '/categories/$slug'
@@ -189,7 +229,10 @@ export interface FileRouteTypes {
     | '/venues/'
     | '/account/orders/$orderNumber'
     | '/activity/detail/$id'
+    | '/admin/orders/$id'
+    | '/admin/orders/new'
     | '/account/orders/'
+    | '/admin/orders/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -198,6 +241,7 @@ export interface FileRouteTypes {
     | '/purchase'
     | '/reset-password'
     | '/terms-of-use'
+    | '/admin'
     | '/activity/$keyword'
     | '/activity/latest'
     | '/categories/$slug'
@@ -207,7 +251,10 @@ export interface FileRouteTypes {
     | '/venues'
     | '/account/orders/$orderNumber'
     | '/activity/detail/$id'
+    | '/admin/orders/$id'
+    | '/admin/orders/new'
     | '/account/orders'
+    | '/admin/orders'
   id:
     | '__root__'
     | '/'
@@ -217,6 +264,7 @@ export interface FileRouteTypes {
     | '/purchase'
     | '/reset-password'
     | '/terms-of-use'
+    | '/_authenticated/admin'
     | '/activity/$keyword'
     | '/activity/latest'
     | '/categories/$slug'
@@ -226,7 +274,10 @@ export interface FileRouteTypes {
     | '/venues/'
     | '/_authenticated/account/orders/$orderNumber'
     | '/_authenticated/activity/detail/$id'
+    | '/_authenticated/admin/orders/$id'
+    | '/_authenticated/admin/orders/new'
     | '/_authenticated/account/orders/'
+    | '/_authenticated/admin/orders/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -296,6 +347,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/terms-of-use'
       preLoaderRoute: typeof TermsOfUseRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/activity/': {
       id: '/activity/'
@@ -367,16 +425,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedActivityDetailIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/orders/': {
+      id: '/_authenticated/admin/orders/'
+      path: '/orders'
+      fullPath: '/admin/orders/'
+      preLoaderRoute: typeof AuthenticatedAdminOrdersIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/orders/$id': {
+      id: '/_authenticated/admin/orders/$id'
+      path: '/orders/$id'
+      fullPath: '/admin/orders/$id'
+      preLoaderRoute: typeof AuthenticatedAdminOrdersIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/orders/new': {
+      id: '/_authenticated/admin/orders/new'
+      path: '/orders/new'
+      fullPath: '/admin/orders/new'
+      preLoaderRoute: typeof AuthenticatedAdminOrdersNewRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
 
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminOrdersIdRoute: typeof AuthenticatedAdminOrdersIdRoute
+  AuthenticatedAdminOrdersNewRoute: typeof AuthenticatedAdminOrdersNewRoute
+  AuthenticatedAdminOrdersIndexRoute: typeof AuthenticatedAdminOrdersIndexRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminOrdersIdRoute: AuthenticatedAdminOrdersIdRoute,
+  AuthenticatedAdminOrdersNewRoute: AuthenticatedAdminOrdersNewRoute,
+  AuthenticatedAdminOrdersIndexRoute: AuthenticatedAdminOrdersIndexRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedAccountOrdersOrderNumberRoute: typeof AuthenticatedAccountOrdersOrderNumberRoute
   AuthenticatedActivityDetailIdRoute: typeof AuthenticatedActivityDetailIdRoute
   AuthenticatedAccountOrdersIndexRoute: typeof AuthenticatedAccountOrdersIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedAccountOrdersOrderNumberRoute:
     AuthenticatedAccountOrdersOrderNumberRoute,
   AuthenticatedActivityDetailIdRoute: AuthenticatedActivityDetailIdRoute,

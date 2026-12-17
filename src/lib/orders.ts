@@ -38,6 +38,8 @@ function normalise(row: Order): Order {
   };
 }
 
+export const normalise_for_admin = normalise;
+
 /** The signed-in customer's orders, newest first. Row-level security limits the rows to their own. */
 export async function fetchMyOrders(): Promise<Order[]> {
   const { data, error } = await supabase
