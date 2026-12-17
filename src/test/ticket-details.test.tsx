@@ -2,7 +2,7 @@ import { render, screen, cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { OrderSummary, TicketCard } from "@/components/site/orders";
-import { type Order, formatEventDate, formatOrderAmount } from "@/lib/orders";
+import { type Order, formatEventDate, formatOrderAmount, seatCount } from "@/lib/orders";
 
 afterEach(cleanup);
 
@@ -30,6 +30,18 @@ describe("Ticket details", () => {
     expect(screen.getByText("$816.00")).toBeInTheDocument();
     rerender(<OrderSummary order={{ ...base, currency: "EUR", order_tickets: [ticket] }} />);
     expect(screen.getByText("€408.00")).toBeInTheDocument();
+  });
+
+  it("counts every seat of one entry as a ticket and charges price and fee per seat", () => {
+    const seats = { ...ticket, row_label: "32", seat_label: "1, 2,3" };
+    expect(seatCount(seats)).toBe(3);
+    expect(seatCount({ seat_label: "5-8" })).toBe(4);
+    expect(seatCount({ seat_label: "" })).toBe(1);
+    const order = { ...base, order_tickets: [seats] };
+    render(<><TicketCard order={order} ticket={seats} /><OrderSummary order={order} /></>);
+    expect(screen.getByText("Row 32, Seat 1, 2,3")).toBeInTheDocument();
+    expect(screen.getByText("3 ticket(s)")).toBeInTheDocument();
+    expect(screen.getAllByText("$1,224.00")).toHaveLength(2); // subtotal and total
   });
 
   it("writes the event date with the day of the week, in Singapore time", () => {

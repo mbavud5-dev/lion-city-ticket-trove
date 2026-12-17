@@ -251,9 +251,11 @@ export function AdminOrderForm({ order }: Props) {
                 />
               </div>
               <div>
-                <label htmlFor={`t-seat-${i}`}>Seat</label>
+                <label htmlFor={`t-seat-${i}`}>Seat(s)</label>
                 <input
                   id={`t-seat-${i}`}
+                  placeholder="1, 2, 3"
+                  title="Several seats separated by commas count as several tickets. Price and booking fee are per seat."
                   value={t.seat_label}
                   onChange={(e) => update(i, { seat_label: e.target.value })}
                 />
