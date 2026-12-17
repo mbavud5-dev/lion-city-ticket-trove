@@ -1,7 +1,7 @@
 import { render, screen, cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { OrderGroup, TicketCard, TestOrderNotice } from "@/components/site/orders";
+import { OrderGroup, OrderSummary, TicketCard, TestOrderNotice } from "@/components/site/orders";
 import type { Order } from "@/lib/orders";
 
 afterEach(cleanup);
@@ -21,14 +21,14 @@ describe("Test tickets", () => {
     expect(screen.getByRole("note")).toHaveTextContent("TEST ORDER – not a real order, not valid for entry");
   });
 
-  it("labels both the order and every ticket and disables demo transfers", () => {
+  it("labels both the order and every ticket without offering transfers", () => {
     render(<OrderGroup order={order} />);
     const notices = screen.getAllByRole("note");
     expect(notices).toHaveLength(2);
     for (const notice of notices) {
       expect(notice).toHaveTextContent("TEST ORDER – This is not a real order. These tickets are not valid for entry.");
     }
-    expect(screen.getByRole("button", { name: "Transfer tickets – not real (demo only)" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: /Transfer tickets/ })).not.toBeInTheDocument();
   });
 
   it("does not offer the demo transfer option for real tickets", () => {
@@ -36,5 +36,15 @@ describe("Test tickets", () => {
     if (!ticket) throw new Error("Missing test fixture");
     render(<TicketCard order={{ ...order, is_test: false }} ticket={ticket} />);
     expect(screen.queryByRole("button", { name: /Transfer tickets/ })).not.toBeInTheDocument();
+  });
+
+  it("shows the total with a currency symbol and two decimal places", () => {
+    const ticket = order.order_tickets[0];
+    if (!ticket) throw new Error("Missing test fixture");
+    render(<OrderSummary order={{ ...order, order_tickets: [
+      { ...ticket, price: 388, booking_fee: 20 },
+      { ...ticket, id: "second-ticket", price: 388, booking_fee: 20 },
+    ] }} />);
+    expect(screen.getByText("$816.00", { exact: true })).toBeInTheDocument();
   });
 });
