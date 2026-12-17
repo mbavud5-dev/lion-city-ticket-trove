@@ -17,6 +17,7 @@ export type SiteEvent = {
   categories: string[];
   latest: boolean;
   order: number;
+  lorder: number;
 };
 export type Category = { slug: string; title: string; img: Img; banner: Img | null; mobileBanner: Img | null };
 export type Venue = { slug: string; title: string; img: Img; banner: Img | null; mobileBanner: Img | null; about: string };
@@ -1171,7 +1172,8 @@ export const EVENTS: SiteEvent[] = [
    "concerts"
   ],
   "latest": true,
-  "order": 0
+  "order": 0,
+  "lorder": 10
  },
  {
   "slug": "26sg_feasthindia",
@@ -1209,7 +1211,8 @@ export const EVENTS: SiteEvent[] = [
    "concerts"
   ],
   "latest": true,
-  "order": 1
+  "order": 1,
+  "lorder": 18
  },
  {
   "slug": "26sg_kavana",
@@ -1237,7 +1240,8 @@ export const EVENTS: SiteEvent[] = [
    "concerts"
   ],
   "latest": true,
-  "order": 2
+  "order": 2,
+  "lorder": 17
  },
  {
   "slug": "27sg_caoyang",
@@ -1265,7 +1269,8 @@ export const EVENTS: SiteEvent[] = [
    "concerts"
   ],
   "latest": false,
-  "order": 3
+  "order": 3,
+  "lorder": 9999
  },
  {
   "slug": "27sg_ericmoo",
@@ -1293,7 +1298,8 @@ export const EVENTS: SiteEvent[] = [
    "concerts"
   ],
   "latest": false,
-  "order": 4
+  "order": 4,
+  "lorder": 9999
  },
  {
   "slug": "27sg_qwer",
@@ -1326,7 +1332,8 @@ export const EVENTS: SiteEvent[] = [
    "concerts"
   ],
   "latest": true,
-  "order": 5
+  "order": 5,
+  "lorder": 15
  },
  {
   "slug": "27sg_jaychou",
@@ -1366,7 +1373,8 @@ export const EVENTS: SiteEvent[] = [
    "concerts"
   ],
   "latest": false,
-  "order": 6
+  "order": 6,
+  "lorder": 9999
  },
  {
   "slug": "27sg_dohkyungsoo",
@@ -1396,7 +1404,8 @@ export const EVENTS: SiteEvent[] = [
    "concerts"
   ],
   "latest": false,
-  "order": 7
+  "order": 7,
+  "lorder": 9999
  },
  {
   "slug": "27sg_siennaspiro",
@@ -1426,7 +1435,8 @@ export const EVENTS: SiteEvent[] = [
    "concerts"
   ],
   "latest": false,
-  "order": 8
+  "order": 8,
+  "lorder": 9999
  },
  {
   "slug": "27sg_westlife",
@@ -1466,7 +1476,8 @@ export const EVENTS: SiteEvent[] = [
    "concerts"
   ],
   "latest": false,
-  "order": 9
+  "order": 9,
+  "lorder": 9999
  },
  {
   "slug": "27sg_garethgates",
@@ -1486,7 +1497,8 @@ export const EVENTS: SiteEvent[] = [
   "sessions": [],
   "categories": [],
   "latest": true,
-  "order": 10
+  "order": 10,
+  "lorder": 16
  },
  {
   "slug": "27sg_tayaworship",
@@ -1514,7 +1526,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": true,
-  "order": 11
+  "order": 11,
+  "lorder": 22
  },
  {
   "slug": "27sg_songs4",
@@ -1534,7 +1547,8 @@ export const EVENTS: SiteEvent[] = [
   "sessions": [],
   "categories": [],
   "latest": true,
-  "order": 12
+  "order": 12,
+  "lorder": 13
  },
  {
   "slug": "27sg_boynextdoor",
@@ -1562,7 +1576,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": false,
-  "order": 13
+  "order": 13,
+  "lorder": 9999
  },
  {
   "slug": "27sg_youngk",
@@ -1590,7 +1605,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": false,
-  "order": 14
+  "order": 14,
+  "lorder": 9999
  },
  {
   "slug": "27sg_enwangyien",
@@ -1610,7 +1626,8 @@ export const EVENTS: SiteEvent[] = [
   "sessions": [],
   "categories": [],
   "latest": true,
-  "order": 15
+  "order": 15,
+  "lorder": 0
  },
  {
   "slug": "27sg_love972",
@@ -1630,7 +1647,8 @@ export const EVENTS: SiteEvent[] = [
   "sessions": [],
   "categories": [],
   "latest": true,
-  "order": 16
+  "order": 16,
+  "lorder": 3
  },
  {
   "slug": "27sg_kenshiyonezu",
@@ -1663,7 +1681,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": true,
-  "order": 17
+  "order": 17,
+  "lorder": 20
  },
  {
   "slug": "27sg_rebels",
@@ -1696,7 +1715,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": true,
-  "order": 19
+  "order": 19,
+  "lorder": 1
  },
  {
   "slug": "27sg_katseye",
@@ -1724,7 +1744,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": true,
-  "order": 32
+  "order": 32,
+  "lorder": 14
  },
  {
   "slug": "27sg_maroon5",
@@ -1752,7 +1773,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": false,
-  "order": 9999
+  "order": 9999,
+  "lorder": 9999
  },
  {
   "slug": "27sg_masiwei",
@@ -1772,7 +1794,8 @@ export const EVENTS: SiteEvent[] = [
   "sessions": [],
   "categories": [],
   "latest": true,
-  "order": 20
+  "order": 20,
+  "lorder": 2
  },
  {
   "slug": "27sg_freyaskye",
@@ -1800,7 +1823,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": false,
-  "order": 9999
+  "order": 9999,
+  "lorder": 9999
  },
  {
   "slug": "27sg_damienrice",
@@ -1833,7 +1857,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": true,
-  "order": 39
+  "order": 39,
+  "lorder": 21
  },
  {
   "slug": "27sg_tiffany",
@@ -1853,7 +1878,8 @@ export const EVENTS: SiteEvent[] = [
   "sessions": [],
   "categories": [],
   "latest": true,
-  "order": 26
+  "order": 26,
+  "lorder": 8
  },
  {
   "slug": "27sg_yoasobi",
@@ -1881,7 +1907,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": false,
-  "order": 9999
+  "order": 9999,
+  "lorder": 9999
  },
  {
   "slug": "27sg_classics",
@@ -1909,7 +1936,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": true,
-  "order": 24
+  "order": 24,
+  "lorder": 6
  },
  {
   "slug": "27sg_milet",
@@ -1937,7 +1965,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": false,
-  "order": 9999
+  "order": 9999,
+  "lorder": 9999
  },
  {
   "slug": "27sg_minami",
@@ -1957,7 +1986,8 @@ export const EVENTS: SiteEvent[] = [
   "sessions": [],
   "categories": [],
   "latest": true,
-  "order": 22
+  "order": 22,
+  "lorder": 4
  },
  {
   "slug": "27sg_straykids",
@@ -1990,7 +2020,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": false,
-  "order": 9999
+  "order": 9999,
+  "lorder": 9999
  },
  {
   "slug": "27sg_doi",
@@ -2090,7 +2121,8 @@ export const EVENTS: SiteEvent[] = [
    "family-entertainment"
   ],
   "latest": true,
-  "order": 29
+  "order": 29,
+  "lorder": 11
  },
  {
   "slug": "27sg_enhypen",
@@ -2118,7 +2150,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": false,
-  "order": 9999
+  "order": 9999,
+  "lorder": 9999
  },
  {
   "slug": "27sg_m2m",
@@ -2138,7 +2171,8 @@ export const EVENTS: SiteEvent[] = [
   "sessions": [],
   "categories": [],
   "latest": true,
-  "order": 37
+  "order": 37,
+  "lorder": 19
  },
  {
   "slug": "27sg_jasonleong",
@@ -2168,7 +2202,8 @@ export const EVENTS: SiteEvent[] = [
    "arts-theatre-comedy"
   ],
   "latest": true,
-  "order": 25
+  "order": 25,
+  "lorder": 7
  },
  {
   "slug": "27sg_bbdb",
@@ -2188,7 +2223,8 @@ export const EVENTS: SiteEvent[] = [
   "sessions": [],
   "categories": [],
   "latest": true,
-  "order": 41
+  "order": 41,
+  "lorder": 23
  },
  {
   "slug": "27sg_brunomars",
@@ -2231,7 +2267,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": false,
-  "order": 9999
+  "order": 9999,
+  "lorder": 9999
  },
  {
   "slug": "27sg_yellowcard",
@@ -2259,7 +2296,8 @@ export const EVENTS: SiteEvent[] = [
   ],
   "categories": [],
   "latest": true,
-  "order": 23
+  "order": 23,
+  "lorder": 5
  },
  {
   "slug": "27sg_mothersday",
@@ -2279,7 +2317,8 @@ export const EVENTS: SiteEvent[] = [
   "sessions": [],
   "categories": [],
   "latest": true,
-  "order": 27
+  "order": 27,
+  "lorder": 9
  },
  {
   "slug": "27sg_torikelly",
@@ -2299,7 +2338,8 @@ export const EVENTS: SiteEvent[] = [
   "sessions": [],
   "categories": [],
   "latest": true,
-  "order": 30
+  "order": 30,
+  "lorder": 12
  }
 ];
 export const CATEGORIES: Category[] = [
