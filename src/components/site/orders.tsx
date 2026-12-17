@@ -68,7 +68,7 @@ export function TicketCard({ order, ticket }: { order: Order; ticket: OrderTicke
       </p>
       {order.is_test ? (
         <button type="button" className="btn btn-default" disabled>
-          Transfer tickets \u2013 not real (demo only)
+          Transfer tickets – not real (demo only)
         </button>
       ) : null}
     </article>
