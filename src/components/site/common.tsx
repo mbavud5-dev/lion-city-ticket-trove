@@ -70,9 +70,9 @@ export function imageFallback(event: SyntheticEvent<HTMLImageElement>) {
   if (!event.currentTarget.src.endsWith(NO_IMAGE)) event.currentTarget.src = NO_IMAGE;
 }
 
-export function EventCards({ cards }: { cards: Card[] }) {
-  return (
-    <div className="row">
+export function EventCards({ cards, bare = false }: { cards: Card[]; bare?: boolean }) {
+  const items = (
+    <>
       {cards.map((card) => (
         <div key={card.href} className="col-lg-4 col-md-4 col-sm-6 col-xs-12 col-12 eventContainer">
           <div className="thumbnails">
@@ -97,6 +97,7 @@ export function EventCards({ cards }: { cards: Card[] }) {
           </div>
         </div>
       ))}
-    </div>
+    </>
   );
+  return bare ? items : <div className="row">{items}</div>;
 }
