@@ -75,6 +75,27 @@ export function formatAmount(value: number): string {
   return Number.isInteger(value) ? String(value) : value.toFixed(2);
 }
 
+/** Accept legacy currency symbols and codes with amounts without crashing the order page. */
+export function formatOrderAmount(value: number, currency: string): string {
+  const label = currency.trim();
+  const code = label.match(/^([a-z]{3})(?=$|[\s\d])/i)?.[1];
+  if (code) {
+    try {
+      return new Intl.NumberFormat("en-SG", {
+        style: "currency",
+        currency: code.toUpperCase(),
+        currencyDisplay: "narrowSymbol",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(value);
+    } catch {
+      // Preserve unfamiliar labels rather than hiding an entire order.
+    }
+  }
+  if (["$", "€", "£", "¥"].includes(label)) return `${label}${value.toFixed(2)}`;
+  return `${label || "SGD"} ${value.toFixed(2)}`;
+}
+
 /** "19 Dec 2026 (Sat), 07:00 pm" in Singapore time, the way tickets write event dates. */
 export function formatEventDate(iso: string | null): string {
   if (!iso) return "Date to be announced";
