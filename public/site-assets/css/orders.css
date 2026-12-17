@@ -73,3 +73,15 @@
 .admin-page .admin-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 .admin-page .admin-error { color: #b3261e; margin: 8px 0; }
 .admin-page .admin-search { max-width: 320px; }
+
+/* My Orders: every order shows its full tickets, then its Ticket Qty. / Total. */
+.order-group { margin-bottom: 40px; }
+.order-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
