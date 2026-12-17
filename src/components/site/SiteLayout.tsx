@@ -585,6 +585,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                     <div id="accountFunc" style={{ display: acctOpen ? "block" : "none" }}>
                       <div>{auth.name}</div>
                       <hr />
+                      <A href="/account/orders" onClick={() => setAcctOpen(false)}>
+                        My Orders
+                      </A>
                       <a
                         href="#sign-out"
                         role="button"
@@ -672,6 +675,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </li>
           </ul>
           <ul className="nav navbar-nav bottom-nav">
+            {auth.user ? (
+              <li className="nav-item accessible-megamenu-top-nav-item">
+                <A className="en" href="/account/orders">
+                  My Orders
+                </A>
+              </li>
+            ) : null}
             <li className="nav-item accessible-megamenu-top-nav-item">
               {auth.user ? (
                 <a

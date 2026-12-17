@@ -23,6 +23,8 @@ import { Route as CategoriesIndexRouteImport } from './routes/categories.index'
 import { Route as CategoriesSlugRouteImport } from './routes/categories.$slug'
 import { Route as VenuesIndexRouteImport } from './routes/venues.index'
 import { Route as VenuesSlugRouteImport } from './routes/venues.$slug'
+import { Route as AuthenticatedAccountOrdersIndexRouteImport } from './routes/_authenticated/account.orders.index'
+import { Route as AuthenticatedAccountOrdersOrderNumberRouteImport } from './routes/_authenticated/account.orders.$orderNumber'
 import { Route as AuthenticatedActivityDetailIdRouteImport } from './routes/_authenticated/activity.detail.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -94,6 +96,18 @@ const VenuesSlugRoute = VenuesSlugRouteImport.update({
   path: '/venues/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAccountOrdersIndexRoute =
+  AuthenticatedAccountOrdersIndexRouteImport.update({
+    id: '/account/orders/',
+    path: '/account/orders/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAccountOrdersOrderNumberRoute =
+  AuthenticatedAccountOrdersOrderNumberRouteImport.update({
+    id: '/account/orders/$orderNumber',
+    path: '/account/orders/$orderNumber',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedActivityDetailIdRoute =
   AuthenticatedActivityDetailIdRouteImport.update({
     id: '/activity/detail/$id',
@@ -115,7 +129,9 @@ export interface FileRoutesByFullPath {
   '/activity/': typeof ActivityIndexRoute
   '/categories/': typeof CategoriesIndexRoute
   '/venues/': typeof VenuesIndexRoute
+  '/account/orders/$orderNumber': typeof AuthenticatedAccountOrdersOrderNumberRoute
   '/activity/detail/$id': typeof AuthenticatedActivityDetailIdRoute
+  '/account/orders/': typeof AuthenticatedAccountOrdersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -131,7 +147,9 @@ export interface FileRoutesByTo {
   '/activity': typeof ActivityIndexRoute
   '/categories': typeof CategoriesIndexRoute
   '/venues': typeof VenuesIndexRoute
+  '/account/orders/$orderNumber': typeof AuthenticatedAccountOrdersOrderNumberRoute
   '/activity/detail/$id': typeof AuthenticatedActivityDetailIdRoute
+  '/account/orders': typeof AuthenticatedAccountOrdersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -149,7 +167,9 @@ export interface FileRoutesById {
   '/activity/': typeof ActivityIndexRoute
   '/categories/': typeof CategoriesIndexRoute
   '/venues/': typeof VenuesIndexRoute
+  '/_authenticated/account/orders/$orderNumber': typeof AuthenticatedAccountOrdersOrderNumberRoute
   '/_authenticated/activity/detail/$id': typeof AuthenticatedActivityDetailIdRoute
+  '/_authenticated/account/orders/': typeof AuthenticatedAccountOrdersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -167,7 +187,9 @@ export interface FileRouteTypes {
     | '/activity/'
     | '/categories/'
     | '/venues/'
+    | '/account/orders/$orderNumber'
     | '/activity/detail/$id'
+    | '/account/orders/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -183,7 +205,9 @@ export interface FileRouteTypes {
     | '/activity'
     | '/categories'
     | '/venues'
+    | '/account/orders/$orderNumber'
     | '/activity/detail/$id'
+    | '/account/orders'
   id:
     | '__root__'
     | '/'
@@ -200,7 +224,9 @@ export interface FileRouteTypes {
     | '/activity/'
     | '/categories/'
     | '/venues/'
+    | '/_authenticated/account/orders/$orderNumber'
     | '/_authenticated/activity/detail/$id'
+    | '/_authenticated/account/orders/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -320,6 +346,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VenuesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/account/orders/': {
+      id: '/_authenticated/account/orders/'
+      path: '/account/orders'
+      fullPath: '/account/orders/'
+      preLoaderRoute: typeof AuthenticatedAccountOrdersIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/account/orders/$orderNumber': {
+      id: '/_authenticated/account/orders/$orderNumber'
+      path: '/account/orders/$orderNumber'
+      fullPath: '/account/orders/$orderNumber'
+      preLoaderRoute: typeof AuthenticatedAccountOrdersOrderNumberRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/activity/detail/$id': {
       id: '/_authenticated/activity/detail/$id'
       path: '/activity/detail/$id'
@@ -331,11 +371,16 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountOrdersOrderNumberRoute: typeof AuthenticatedAccountOrdersOrderNumberRoute
   AuthenticatedActivityDetailIdRoute: typeof AuthenticatedActivityDetailIdRoute
+  AuthenticatedAccountOrdersIndexRoute: typeof AuthenticatedAccountOrdersIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountOrdersOrderNumberRoute:
+    AuthenticatedAccountOrdersOrderNumberRoute,
   AuthenticatedActivityDetailIdRoute: AuthenticatedActivityDetailIdRoute,
+  AuthenticatedAccountOrdersIndexRoute: AuthenticatedAccountOrdersIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

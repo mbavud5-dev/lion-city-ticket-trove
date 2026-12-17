@@ -1,0 +1,50 @@
+/* My Orders pages: one card per ticket, then a Ticket Qty. / Total summary. */
+.orders-page { padding: 24px 0 48px; }
+.orders-page h1 { font-size: 24px; font-weight: 700; margin: 0 0 4px; }
+.orders-page .orders-sub { color: #6b6b6b; margin-bottom: 20px; }
+.orders-list { max-width: 720px; margin: 0 auto; }
+.order-card {
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.order-card h2 { font-size: 18px; font-weight: 700; margin: 0 0 8px; line-height: 1.3; text-transform: uppercase; }
+.order-card .order-meta { color: #6b6b6b; font-size: 15px; margin: 4px 0; display: flex; gap: 10px; align-items: baseline; }
+.order-card .order-meta i { width: 14px; flex: none; color: #9a9a9a; text-align: center; }
+.order-card .order-label { color: #026cdf; font-weight: 700; font-size: 17px; margin: 14px 0 2px; }
+.order-card .order-label.inline { display: block; }
+.order-card .order-value { font-size: 16px; color: #262626; margin: 0; }
+.order-card .order-line { margin: 8px 0 0; font-size: 16px; }
+.order-card .order-line b { color: #026cdf; }
+.order-card .order-status {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: #e8f1fb;
+  color: #026cdf;
+}
+.order-card .order-status.is-cancelled { background: #fdeaea; color: #b3261e; }
+.order-summary {
+  max-width: 720px;
+  margin: 0 auto 24px;
+  border: 1px solid #e3e3e3;
+  background: #fff;
+  text-align: center;
+}
+.order-summary .head { background: #f1f1f1; color: #4a4a4a; padding: 10px; font-size: 16px; border-bottom: 1px solid #e3e3e3; }
+.order-summary .head:not(:first-child) { border-top: 1px solid #e3e3e3; }
+.order-summary .val { padding: 10px; font-size: 16px; }
+.order-summary .val.total { color: #c2185b; font-weight: 700; font-size: 20px; }
+.order-link-card { display: block; color: inherit; text-decoration: none; }
+.order-link-card:hover { text-decoration: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+.order-link-card .order-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid #efefef; font-size: 15px; }
+.order-link-card .order-foot .amt { color: #c2185b; font-weight: 700; font-size: 18px; }
+.orders-empty { text-align: center; padding: 48px 16px; color: #4a4a4a; max-width: 720px; margin: 0 auto; }
+.orders-empty .btn { margin-top: 12px; }
