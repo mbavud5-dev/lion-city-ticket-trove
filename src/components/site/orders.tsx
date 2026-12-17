@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { type Order, type OrderTicket, formatAmount, formatEventDate, formatOrderAmount, orderTotal, ticketSubtotal } from "@/lib/orders";
+import { type Order, type OrderTicket, formatEventDate, formatOrderAmount, orderTotal, ticketSubtotal } from "@/lib/orders";
 
 function statusLabel(status: string) {
   return status.replace(/_/g, " ");
@@ -55,15 +55,15 @@ export function TicketCard({ order, ticket }: { order: Order; ticket: OrderTicke
       {seat ? <p className="order-value">{seat}</p> : null}
       <div className="order-label">Ticket Info</div>
       <p className="order-value">
-        {[[ticket.category, ticket.sale_type].filter(Boolean).join(" / "), ticket.price ? `$${formatAmount(ticket.price)}` : ""]
+        {[[ticket.category, ticket.sale_type].filter(Boolean).join(" / "), ticket.price ? formatOrderAmount(ticket.price, order.currency) : ""]
           .filter(Boolean)
           .join(" ")}
       </p>
       <p className="order-line">
-        <b>Booking Fee:</b> {formatAmount(ticket.booking_fee)}
+        <b>Booking Fee:</b> {formatOrderAmount(ticket.booking_fee, order.currency)}
       </p>
       <p className="order-line">
-        <b>Subtotal:</b> {formatAmount(ticketSubtotal(ticket))}
+        <b>Subtotal:</b> {formatOrderAmount(ticketSubtotal(ticket), order.currency)}
       </p>
     </article>
   );

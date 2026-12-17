@@ -38,7 +38,15 @@ describe("Ticket details", () => {
 
   it("shows ticket type and sale type together with the price", () => {
     render(<TicketCard order={base} ticket={ticket} />);
-    expect(screen.getByText("VIP / Weverse Presale - VIP $388")).toBeInTheDocument();
+    expect(screen.getByText("VIP / Weverse Presale - VIP $388.00")).toBeInTheDocument();
+  });
+
+  it("shows the booking fee and subtotal with the order's currency", () => {
+    const { container, rerender } = render(<TicketCard order={base} ticket={ticket} />);
+    expect(container).toHaveTextContent("Booking Fee: $20.00");
+    expect(container).toHaveTextContent("Subtotal: $408.00");
+    rerender(<TicketCard order={{ ...base, currency: "EUR" }} ticket={ticket} />);
+    expect(container).toHaveTextContent("Booking Fee: €20.00");
   });
 
   it("never shows E-ticket availability, including on older tickets with the flag enabled", () => {
