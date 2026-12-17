@@ -277,7 +277,7 @@ export function AdminOrderForm({ order }: Props) {
       ) : null}
       <div className="admin-actions">
         <button type="submit" className="btn btn-primary" disabled={busy}>
-          {busy ? "Saving\u2026" : order ? "Save changes" : "Create test order"}
+          {busy ? "Saving\u2026" : order ? "Save changes" : "Create order"}
         </button>
         <A className="btn btn-default" href="/admin/orders">
           Cancel

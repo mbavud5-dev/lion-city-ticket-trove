@@ -15,7 +15,7 @@ export function OrderStatus({ status }: { status: string }) {
 export function TestOrderNotice({ compact = false }: { compact?: boolean }) {
   return (
     <div className={"test-order-notice" + (compact ? " is-compact" : "")} role="note">
-      <strong>TEST ORDER</strong>
+      <strong></strong>
       {compact
         ? " \u2013 not a real order"
         : " \u2013 This is not a real order. These tickets are not valid for entry."}

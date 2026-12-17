@@ -41,7 +41,7 @@ function AdminOrders() {
           <div className="admin-bar">
             <h1>Admin &ndash; Orders</h1>
             <A className="btn btn-primary" href="/admin/orders/new">
-              Create test order
+              Create order
             </A>
           </div>
           <p className="orders-sub">

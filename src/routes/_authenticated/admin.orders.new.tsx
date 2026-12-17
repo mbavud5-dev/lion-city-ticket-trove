@@ -15,7 +15,7 @@ function NewOrder() {
           <p>
             <A href="/admin/orders">&lsaquo; Admin &ndash; Orders</A>
           </p>
-          <h1>Create test order</h1>
+          <h1>Create order</h1>
           <AdminOrderForm />
         </div>
       </div>
