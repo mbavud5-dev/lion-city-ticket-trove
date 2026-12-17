@@ -13,6 +13,7 @@ import {
   listCustomers,
   localToIso,
   newTestOrderNumber,
+  parseAmount,
   saveTestOrder,
 } from "@/lib/admin-orders";
 import type { Order } from "@/lib/orders";
@@ -31,14 +32,6 @@ const emptyTicket = (): FormTicket => ({
   price: "",
   booking_fee: "",
 });
-
-/** Reads a typed amount such as "328", "328.50" or "1,200". Empty counts as 0; anything else invalid is null. */
-export function parseAmount(text: string): number | null {
-  const cleaned = text.replace(/[,\s]/g, "");
-  if (!cleaned) return 0;
-  if (!/^\d+(\.\d+)?$/.test(cleaned)) return null;
-  return Math.round(Number(cleaned) * 100) / 100;
-}
 
 type Props = { order?: Order };
 

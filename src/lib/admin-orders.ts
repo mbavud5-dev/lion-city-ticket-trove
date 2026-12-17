@@ -65,7 +65,18 @@ export function newTestOrderNumber(): string {
   return `TEST-${digits}`;
 }
 
-/** Creates or updates a test order and replaces its tickets. Every order saved here is flagged as a test order. */
+/** Reads a typed amount such as "328", "328.50" or "1,200". Empty counts as 0; anything else is null. */
+export function parseAmount(text: string): number | null {
+  const cleaned = text.replace(/[,\s]/g, "");
+  if (!cleaned) return 0;
+  if (!/^\d+(\.\d+)?$/.test(cleaned)) return null;
+  return Math.round(Number(cleaned) * 100) / 100;
+}
+
+/**
+ * Creates or updates a test order and replaces its tickets. Every order saved here is flagged as a test order.
+ * A save that fails part-way leaves nothing half-saved: a new order is removed again, an edited one keeps its tickets.
+ */
 export async function saveTestOrder(input: OrderInput): Promise<string> {
   const row = {
     user_id: input.user_id,
@@ -77,38 +88,53 @@ export async function saveTestOrder(input: OrderInput): Promise<string> {
     status: input.status,
     is_test: true,
   };
-  let orderId = input.id;
-  if (orderId) {
-    const { error } = await supabase.from("orders").update(row).eq("id", orderId);
-    if (error) throw new Error(error.message);
-    const { error: delError } = await supabase.from("order_tickets").delete().eq("order_id", orderId);
-    if (delError) throw new Error(delError.message);
-  } else {
+  const ticketRows = (orderId: string) =>
+    input.tickets.map((t, index) => ({
+      order_id: orderId,
+      section: t.section.trim(),
+      row_label: t.row_label.trim(),
+      seat_label: t.seat_label.trim(),
+      category: t.category.trim(),
+      price: t.price,
+      booking_fee: t.booking_fee,
+      sort_order: index,
+    }));
+
+  if (!input.id) {
     const { data, error } = await supabase.from("orders").insert(row).select("id").single();
     if (error) throw new Error(error.message);
-    orderId = data.id;
+    if (input.tickets.length) {
+      const { error: ticketError } = await supabase.from("order_tickets").insert(ticketRows(data.id));
+      if (ticketError) {
+        await supabase.from("orders").delete().eq("id", data.id);
+        throw new Error(ticketError.message);
+      }
+    }
+    return data.id;
   }
+
+  const orderId = input.id;
+  const { data: updated, error } = await supabase.from("orders").update(row).eq("id", orderId).select("id");
+  if (error) throw new Error(error.message);
+  if (!updated?.length) throw new Error("This order could not be changed. Only test orders can be edited.");
+  const { data: old, error: oldError } = await supabase.from("order_tickets").select("id").eq("order_id", orderId);
+  if (oldError) throw new Error(oldError.message);
   if (input.tickets.length) {
-    const { error } = await supabase.from("order_tickets").insert(
-      input.tickets.map((t, index) => ({
-        order_id: orderId as string,
-        section: t.section.trim(),
-        row_label: t.row_label.trim(),
-        seat_label: t.seat_label.trim(),
-        category: t.category.trim(),
-        price: t.price,
-        booking_fee: t.booking_fee,
-        sort_order: index,
-      })),
-    );
-    if (error) throw new Error(error.message);
+    const { error: ticketError } = await supabase.from("order_tickets").insert(ticketRows(orderId));
+    if (ticketError) throw new Error(ticketError.message);
   }
-  return orderId as string;
+  const oldIds = (old ?? []).map((t) => t.id);
+  if (oldIds.length) {
+    const { error: delError } = await supabase.from("order_tickets").delete().in("id", oldIds);
+    if (delError) throw new Error(delError.message);
+  }
+  return orderId;
 }
 
 export async function deleteTestOrder(id: string): Promise<void> {
-  const { error } = await supabase.from("orders").delete().eq("id", id);
+  const { data, error } = await supabase.from("orders").delete().eq("id", id).select("id");
   if (error) throw new Error(error.message);
+  if (!data?.length) throw new Error("This order could not be deleted. Only test orders can be deleted.");
 }
 
 /** datetime-local value (Singapore time) -> ISO string. */
