@@ -131,7 +131,7 @@ export function OrderGroup({ order }: { order: Order }) {
             ) : null}
           </div>
         </div>
-        {order.is_test ? <TestOrderNotice /> : null}
+        {order.is_test && order.order_tickets.length === 0 ? <TestOrderNotice /> : null}
         <div className="order-group-tickets">
           {order.order_tickets.map((ticket) => (
             <TicketCard key={ticket.id} order={order} ticket={ticket} />

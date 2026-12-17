@@ -21,14 +21,19 @@ describe("Test tickets", () => {
     expect(screen.getByRole("note")).toHaveTextContent("TEST ORDER – not a real order, not valid for entry");
   });
 
-  it("labels both the order and every ticket without offering transfers", () => {
+  it("shows one warning per ticket without a duplicate order warning or transfers", () => {
     render(<OrderGroup order={order} />);
     const notices = screen.getAllByRole("note");
-    expect(notices).toHaveLength(2);
+    expect(notices).toHaveLength(1);
     for (const notice of notices) {
       expect(notice).toHaveTextContent("TEST ORDER – This is not a real order. These tickets are not valid for entry.");
     }
     expect(screen.queryByRole("button", { name: /Transfer tickets/ })).not.toBeInTheDocument();
+  });
+
+  it("keeps a warning on test orders with no tickets", () => {
+    render(<OrderGroup order={{ ...order, order_tickets: [] }} />);
+    expect(screen.getByRole("note")).toHaveTextContent("TEST ORDER – This is not a real order. These tickets are not valid for entry.");
   });
 
   it("does not offer the demo transfer option for real tickets", () => {
