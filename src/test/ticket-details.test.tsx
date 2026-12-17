@@ -1,7 +1,7 @@
 import { render, screen, cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { TicketCard } from "@/components/site/orders";
+import { OrderSummary, TicketCard } from "@/components/site/orders";
 import { type Order, formatEventDate } from "@/lib/orders";
 
 afterEach(cleanup);
@@ -16,6 +16,13 @@ const ticket = { id: "t", section: "PC4", row_label: "2", seat_label: "2", categ
   sale_type: "Weverse Presale - VIP", eticket_available: true, price: 388, booking_fee: 20, sort_order: 0 };
 
 describe("Ticket details", () => {
+  it("shows the order total with its currency symbol and two decimal places", () => {
+    const { rerender } = render(<OrderSummary order={{ ...base, order_tickets: [ticket, { ...ticket, id: "t2" }] }} />);
+    expect(screen.getByText("$816.00")).toBeInTheDocument();
+    rerender(<OrderSummary order={{ ...base, currency: "EUR", order_tickets: [ticket] }} />);
+    expect(screen.getByText("€408.00")).toBeInTheDocument();
+  });
+
   it("writes the event date with the day of the week, in Singapore time", () => {
     expect(formatEventDate("2026-12-19T11:00:00Z")).toBe("19 Dec 2026 (Sat), 07:00 pm");
   });

@@ -21,14 +21,14 @@ describe("Test tickets", () => {
     expect(screen.getByRole("note")).toHaveTextContent("TEST ORDER – not a real order, not valid for entry");
   });
 
-  it("labels both the order and every ticket and disables demo transfers", () => {
+  it("labels both the order and every ticket without offering transfers", () => {
     render(<OrderGroup order={order} />);
     const notices = screen.getAllByRole("note");
     expect(notices).toHaveLength(2);
     for (const notice of notices) {
       expect(notice).toHaveTextContent("TEST ORDER – This is not a real order. These tickets are not valid for entry.");
     }
-    expect(screen.getByRole("button", { name: "Transfer tickets – not real (demo only)" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: /Transfer tickets/ })).not.toBeInTheDocument();
   });
 
   it("does not offer the demo transfer option for real tickets", () => {
