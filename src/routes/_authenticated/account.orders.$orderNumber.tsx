@@ -55,9 +55,11 @@ function OrderPage() {
           <p className="orders-sub">
             <OrderStatus status={order.status} />
           </p>
-          {order.order_tickets.map((ticket) => (
-            <TicketCard key={ticket.id} order={order} ticket={ticket} />
-          ))}
+          <div className="order-ticket-scroll" role="region" aria-label="Order tickets" tabIndex={0}>
+            {order.order_tickets.map((ticket) => (
+              <TicketCard key={ticket.id} order={order} ticket={ticket} />
+            ))}
+          </div>
         </div>
         <OrderSummary order={order} />
       </div>
