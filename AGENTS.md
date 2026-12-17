@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Imported site
+- The imported site's own stylesheets and fonts live in public/site-assets and are linked from the route's head(), not bundled through src/styles.css: they are global Bootstrap-era CSS that must not leak into other routes. public/site-assets/css/local-fixes.css holds overrides where a site class name collides with a Tailwind utility.
