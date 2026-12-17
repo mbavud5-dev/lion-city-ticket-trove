@@ -19,10 +19,12 @@ export type Database = {
           booking_fee: number
           category: string
           created_at: string
+          eticket_available: boolean
           id: string
           order_id: string
           price: number
           row_label: string
+          sale_type: string
           seat_label: string
           section: string
           sort_order: number
@@ -32,10 +34,12 @@ export type Database = {
           booking_fee?: number
           category?: string
           created_at?: string
+          eticket_available?: boolean
           id?: string
           order_id: string
           price?: number
           row_label?: string
+          sale_type?: string
           seat_label?: string
           section?: string
           sort_order?: number
@@ -44,10 +48,12 @@ export type Database = {
           booking_fee?: number
           category?: string
           created_at?: string
+          eticket_available?: boolean
           id?: string
           order_id?: string
           price?: number
           row_label?: string
+          sale_type?: string
           seat_label?: string
           section?: string
           sort_order?: number

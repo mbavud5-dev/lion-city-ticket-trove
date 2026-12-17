@@ -96,3 +96,20 @@
 .order-group-body .order-date .head, .order-group-body .order-date .val { padding: 10px 16px; }
 .order-group-tickets { padding: 0 16px; }
 .order-group-body > .test-order-notice { margin: 0 16px 12px; }
+
+.order-eticket {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #026cdf;
+  font-weight: 600;
+}
+.order-eticket .fa {
+  margin-right: 4px;
+}
+.admin-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-weight: 400;
+}

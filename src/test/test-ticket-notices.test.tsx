@@ -12,7 +12,7 @@ const order: Order = {
   status: "confirmed", is_test: true, user_id: "test-customer",
   created_at: "2026-12-17T12:00:00Z",
   order_tickets: [{ id: "test-ticket", section: "General admission", row_label: "A",
-    seat_label: "1", category: "Standard", price: 10, booking_fee: 1, sort_order: 0 }],
+    seat_label: "1", category: "VIP", sale_type: "Weverse Presale - VIP", eticket_available: true, price: 10, booking_fee: 1, sort_order: 0 }],
 };
 
 describe("Test tickets", () => {
