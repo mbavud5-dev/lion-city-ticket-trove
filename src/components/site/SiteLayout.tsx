@@ -9,12 +9,10 @@ import {
   A,
   BUBBLE,
   CHEVRON,
-  CONTACT_URL,
   Chevron,
   HELP_URL,
   LOGO,
   NAV_CATEGORIES as CATEGORIES,
-  PRIVACY_URL,
 } from "@/components/site/common";
 
 const ICON_USER = (
@@ -841,7 +839,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </footer>
-    </div>
     </div>
   );
 }

@@ -8,6 +8,7 @@ export const NAV_CATEGORIES = [
   { id: "4", href: "/categories/sports", label: "Sports" },
   { id: "38", href: "/categories/arts-theatre-comedy", label: "Arts, Theatre & Comedy" },
   { id: "39", href: "/categories/family-entertainment", label: "Family Entertainment" },
+];
 
 export const HELP_URL = "https://help.ticketmaster.sg/";
 export const CONTACT_URL = "https://help.ticketmaster.sg/hc/en-us/requests/new?ticket_form_id=6418821778065";
