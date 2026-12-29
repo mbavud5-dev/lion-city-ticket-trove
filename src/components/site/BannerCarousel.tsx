@@ -114,36 +114,24 @@ export function BannerCarousel() {
               >
                 <div>
                   <A
-                    className="visible-desktop"
                     href={banner.href}
                     title={banner.title}
                     tabIndex={isCurrent ? undefined : -1}
                   >
-                    <img
-                      src={banner.desktop.src}
-                      width={banner.desktop.w}
-                      height={banner.desktop.h}
-                      style={{ height: "auto" }}
-                      alt={banner.title}
-                      loading={near ? "eager" : "lazy"}
-                      fetchPriority={isCurrent ? "high" : "low"}
-                    />
-                  </A>
-                  <A
-                    className="hidden-desktop"
-                    href={banner.href}
-                    title={banner.title}
-                    tabIndex={isCurrent ? undefined : -1}
-                  >
-                    <img
-                      src={banner.mobile.src}
-                      width={banner.mobile.w}
-                      height={banner.mobile.h}
-                      style={{ height: "auto" }}
-                      alt={banner.title}
-                      loading={near ? "eager" : "lazy"}
-                      fetchPriority={isCurrent ? "high" : "low"}
-                    />
+                    {/* One picture per banner: phones fetch only the small image. */}
+                    <picture>
+                      <source media="(max-width: 767px)" srcSet={banner.mobile.src} />
+                      <img
+                        src={banner.desktop.src}
+                        width={banner.desktop.w}
+                        height={banner.desktop.h}
+                        style={{ height: "auto" }}
+                        alt={banner.title}
+                        decoding="async"
+                        loading={near ? "eager" : "lazy"}
+                        fetchPriority={isCurrent ? "high" : "low"}
+                      />
+                    </picture>
                   </A>
                 </div>
               </div>
