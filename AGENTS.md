@@ -31,6 +31,6 @@ use the editor.
 
 ## Imported site
 - The imported site's own stylesheets and fonts live in public/site-assets and are linked from the route's head(), not bundled through src/styles.css: they are global Bootstrap-era CSS that must not leak into other routes. public/site-assets/css/local-fixes.css holds overrides where a site class name collides with a Tailwind utility.
-- Image URLs in src/lib/site-data.ts are absolute (the published Lovable origin + /__l5e/assets-v1/...), not relative: the site is also deployed on Vercel, where relative asset paths 404.
+- Image URLs in src/lib/site-data.ts are relative (/__l5e/assets-v1/...), so they keep working when the project is renamed or served from another domain; an absolute lovable.app address broke when the old project name stopped resolving. Event images are re-encoded as WebP at their display size (a 1150x500 banner is about 100 KB, not 1 MB); keep new images small the same way. The banner carousel uses <picture> so phones download only the mobile image.
 - Customer orders live in public.orders and public.order_tickets (read-only for customers via RLS; rows are written by the ticketing backend, never from the browser). The My Orders pages are under src/routes/_authenticated/account.orders.*; their styles are public/site-assets/css/orders.css.
 - Admin access uses public.user_roles + has_role(); admin screens are src/routes/_authenticated/admin.*. Admins may write only orders with is_test = true (enforced by RLS); real orders stay read-only.
